@@ -3,1467 +3,901 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Amine Moudiri — Quant & Data Scientist</title>
-  <meta name="description" content="Quantitative Analyst & Data Scientist, 3+ ans d'expérience en modélisation IFRS9, IA générative et ML." />
-
+  <title>Amine Moudiri, Data Scientist & AI Engineer</title>
+  <meta name="description" content="Amine Moudiri, Data Scientist & AI Engineer, ingénieur Centrale Casablanca. Près de 4 ans d'expérience en banque, paiements et énergie. Démos vidéo de chaque projet. Ouvert à un CDI en Europe ou au Maroc." />
+  <link rel="icon" href="assets/img/favicon.png" />
+  <link rel="canonical" href="https://amoudiri.github.io/" />
+  <link rel="alternate" hreflang="fr" href="https://amoudiri.github.io/?lang=fr" />
+  <link rel="alternate" hreflang="en" href="https://amoudiri.github.io/?lang=en" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://amoudiri.github.io/" />
+  <meta property="og:title" content="Amine Moudiri, Data Scientist & AI Engineer" />
+  <meta property="og:description" content="Ingénieur Centrale Casablanca. IA, logiciels et risque de crédit : démos vidéo de mes projets. AI, products and credit risk: video demos of my work." />
+  <meta property="og:image" content="https://amoudiri.github.io/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="author" content="Amine Moudiri" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --black: #0a0a0a;
-      --white: #fafaf8;
-      --cream: #f0ede6;
-      --accent: #c45d3a;
-      --accent-light: #e8a88a;
-      --gray: #6b6b6b;
-      --gray-light: #a0a0a0;
-
-      --font-display: 'Instrument Serif', Georgia, serif;
-      --font-body: 'DM Sans', -apple-system, sans-serif;
-
-      --space-xs: 0.5rem;
-      --space-sm: 1rem;
-      --space-md: 2rem;
-      --space-lg: 4rem;
-      --space-xl: 8rem;
-      --space-2xl: 12rem;
-
-      --radius: 12px;
-      --shadow-sm: 0 4px 20px rgba(0,0,0,0.06);
-      --shadow-md: 0 12px 40px rgba(0,0,0,0.12);
+      --bg: #FFFFFF;
+      --soft: #F2F5F8;
+      --navy: #0B1F33;
+      --navy-2: #132B44;
+      --teal: #1FB5A6;
+      --teal-ink: #0E7C72;
+      --teal-soft: #DDF5F2;
+      --ink: #0B1F33;
+      --text: #33465C;
+      --muted: #56657A;
+      --line: #E1E7EE;
+      --amber: #9A6412;
+      --amber-soft: #FBF0DC;
+      --violet: #5B4BD6;
+      --violet-soft: #ECE9FD;
+      --radius: 18px;
+      --font: 'Figtree', -apple-system, 'Segoe UI', sans-serif;
+      --wrap: min(1180px, 100% - 2.5rem);
     }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body { font-family: var(--font); font-size: 1.0625rem; line-height: 1.6; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+    img, video { max-width: 100%; display: block; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; }
+    :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
+    .wrap { width: var(--wrap); margin-inline: auto; }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    ::selection { background: var(--accent); color: var(--white); }
-    html { scroll-behavior: smooth; font-size: 16px; }
-
-    body {
-      font-family: var(--font-body);
-      background: var(--white);
-      color: var(--black);
-      line-height: 1.6;
-      overflow-x: hidden;
-      text-rendering: optimizeLegibility;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    a:focus-visible, button:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 4px;
-      border-radius: 6px;
-    }
-
-    /* Cursor */
-    .cursor {
-      width: 20px;
-      height: 20px;
-      border: 1.5px solid var(--accent);
-      border-radius: 50%;
-      position: fixed;
-      pointer-events: none;
-      z-index: 9999;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-      transform: translate(-50%, -50%);
-      mix-blend-mode: difference;
-      opacity: 1;
-    }
-    .cursor.hover { transform: translate(-50%, -50%) scale(2); background: var(--accent); opacity: 0.3; }
-
-    .grain {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      pointer-events: none;
-      z-index: 9998;
-      opacity: 0.03;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-    }
-
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      padding: var(--space-md) var(--space-lg);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      z-index: 100;
-      mix-blend-mode: difference;
-    }
-    .nav-logo {
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      color: var(--white);
-      text-decoration: none;
-      letter-spacing: 0.03em;
-    }
-    .nav-links { display: flex; gap: var(--space-md); list-style: none; }
-    .nav-links a {
-      font-size: 0.875rem;
-      color: var(--white);
-      text-decoration: none;
-      opacity: 0.7;
-      transition: opacity 0.3s ease;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-    .nav-links a:hover { opacity: 1; }
-
-    section {
-      min-height: 100vh;
-      padding: var(--space-xl) var(--space-lg);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      position: relative;
-    }
+    /* Header */
+    .top { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .top .wrap { height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand { display: flex; align-items: center; gap: .65rem; text-decoration: none; font-weight: 700; white-space: nowrap; }
+    .brand img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+    .menu { display: flex; gap: 1.6rem; font-weight: 500; font-size: .975rem; }
+    .menu a { text-decoration: none; color: var(--muted); }
+    .menu a:hover { color: var(--ink); }
+    .top-right { display: flex; align-items: center; gap: .6rem; }
+    .lang { display: inline-flex; border: 1.5px solid var(--line); border-radius: 10px; padding: 2px; }
+    .lang button { border: 0; background: none; padding: .35rem .6rem; border-radius: 8px; font-weight: 700; font-size: .85rem; color: var(--muted); cursor: pointer; }
+    .lang button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; font-weight: 600; font-size: .975rem; text-decoration: none; padding: .72rem 1.2rem; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); cursor: pointer; transition: background .15s, border-color .15s; }
+    .btn:hover { border-color: var(--ink); }
+    .btn.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .btn.primary:hover { background: var(--navy-2); }
+    .btn svg { width: 18px; height: 18px; flex: none; }
+    @media (max-width: 960px) { .menu { display: none; } }
+    @media (max-width: 480px) { .top .btn.primary { display: none; } }
 
     /* Hero */
-    .hero {
-      background: var(--black);
-      color: var(--white);
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      align-items: center;
-      gap: var(--space-xl);
-    }
+    .hero { padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(2.5rem, 5vw, 3.5rem); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr); gap: clamp(2rem, 4vw, 3.5rem); align-items: center; }
+    .id { display: flex; align-items: center; gap: .9rem; }
+    .id img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 3px solid var(--teal-soft); }
+    .id b { display: block; font-size: 1.15rem; }
+    .id span { color: var(--teal-ink); font-weight: 600; }
+    .hero h1 { font-size: clamp(2.2rem, 4.4vw, 3.4rem); line-height: 1.08; letter-spacing: -.025em; font-weight: 800; margin-top: 1.2rem; max-width: 16ch; }
+    .hero-text { margin-top: 1.1rem; font-size: 1.13rem; color: var(--muted); max-width: 46ch; }
+    .hero-text b { color: var(--ink); font-weight: 600; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.6rem; }
+    .avail { display: flex; align-items: flex-start; gap: .55rem; margin-top: 1.3rem; font-size: .98rem; font-weight: 600; color: var(--teal-ink); }
+    .roles { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .9rem; font-size: .92rem; }
+    .roles span { background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: .2rem .7rem; font-weight: 600; }
+    .roles span:first-child { background: none; border: 0; padding: 0 .2rem 0 0; color: var(--muted); font-weight: 500; }
+    .quote { margin-top: 1rem; border-left: 4px solid var(--teal); background: var(--soft); border-radius: 0 12px 12px 0; padding: 1rem 1.2rem; max-width: 74ch; }
+    .quote p { font-size: 1.06rem; color: var(--ink); }
+    .quote footer { margin-top: .5rem; font-size: .9rem; color: var(--muted); }
+    .quote footer b { color: var(--ink); }
+    .avail i { width: 9px; height: 9px; border-radius: 50%; background: var(--teal); margin-top: .5rem; flex: none; }
 
-    .hero-eyebrow {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      color: var(--accent-light);
-      margin-bottom: var(--space-md);
-      opacity: 0;
-      animation: fadeUp 0.8s ease forwards 0.2s;
-    }
-    .hero-title {
-      font-family: var(--font-display);
-      font-size: clamp(3rem, 8vw, 6.5rem);
-      font-weight: 400;
-      line-height: 0.95;
-      letter-spacing: -0.03em;
-      margin-bottom: var(--space-lg);
-    }
-    .hero-title span { display: block; opacity: 0; animation: fadeUp 0.8s ease forwards; }
-    .hero-title span:nth-child(1) { animation-delay: 0.4s; }
-    .hero-title span:nth-child(2) { animation-delay: 0.6s; }
-    .hero-title em { font-style: italic; color: var(--accent); }
+    .proof { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+    .proof div { border-top: 3px solid var(--teal); padding-top: .8rem; }
+    .proof strong { display: block; font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+    .proof span { color: var(--muted); font-size: .96rem; }
+    @media (max-width: 860px) { .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.4rem; } }
 
-    .hero-subtitle {
-      font-size: 1.1rem;
-      max-width: 520px;
-      color: var(--gray-light);
-      font-weight: 300;
-      line-height: 1.7;
-      opacity: 0;
-      animation: fadeUp 0.8s ease forwards 0.8s;
-      margin-bottom: var(--space-lg);
-    }
-    .hero-subtitle strong { font-weight: 500; color: #d6d6d6; }
+    /* Showreel */
+    .reel { background: var(--navy); border-radius: 22px; padding: .75rem; box-shadow: 0 30px 70px -35px rgba(11,31,51,.6); }
+    .reel-screen { position: relative; border-radius: 14px; overflow: hidden; background: #061322; aspect-ratio: 16 / 10; }
+    .reel-screen video { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .reel-screen video.portrait { object-fit: contain; }
+    .reel-caption { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .85rem .6rem .5rem; }
+    .reel-caption p { font-size: .98rem; color: #C9D6E3; }
+    .reel-caption p b { color: #fff; font-weight: 700; }
+    .reel-caption button { flex: none; background: var(--teal); color: var(--navy); border: 0; font-weight: 700; font-size: .9rem; padding: .55rem .95rem; border-radius: 10px; cursor: pointer; }
+    .reel-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; padding: .35rem .1rem .1rem; }
+    .reel-tabs button { text-align: left; background: transparent; border: 1px solid #24405C; color: #AFC2D6; border-radius: 10px; padding: .55rem .7rem; cursor: pointer; font-size: .82rem; line-height: 1.3; }
+    .reel-tabs button b { display: block; color: #fff; font-size: .95rem; font-weight: 700; }
+    .reel-tabs button[aria-selected="true"] { background: var(--navy-2); border-color: var(--teal); }
+    .reel-tabs button:hover { border-color: #4A6A8A; }
+    @media (max-width: 980px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 560px) { .reel-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .reel-caption { flex-direction: column; align-items: flex-start; } }
 
-    .hero-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-sm);
-      padding: 0.75rem 1.25rem;
-      background: transparent;
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      text-decoration: none;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      transition: all 0.3s ease;
-      opacity: 0;
-      animation: fadeUp 0.8s ease forwards 1s;
-      border-radius: 6px;
-    }
-    .hero-cta:hover { background: var(--accent); color: var(--white); }
-    .hero-cta svg { width: 14px; height: 14px; }
+    /* Sections */
+    section { padding: clamp(3.5rem, 7vw, 5.5rem) 0; }
+    .soft { background: var(--soft); }
+    .head { max-width: 660px; margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem); }
+    .head h2 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); line-height: 1.1; letter-spacing: -.02em; font-weight: 800; }
+    .head p { margin-top: .75rem; color: var(--muted); font-size: 1.1rem; }
 
-    .hero-image { opacity: 0; animation: fadeUp 0.8s ease forwards 0.6s; }
-    .hero-image-wrapper {
-      position: relative;
-      max-width: 380px;
-      height: 480px;
-      margin-left: auto;
-      overflow: hidden;
-      border-radius: var(--radius);
-    }
+    /* What I do */
+    .does { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+    .do { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.6rem; display: flex; flex-direction: column; gap: .7rem; }
+    .do .ico { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: var(--teal-soft); color: var(--teal-ink); }
+    .do .ico svg { width: 24px; height: 24px; }
+    .do h3 { font-size: 1.3rem; line-height: 1.2; font-weight: 700; }
+    .do p { color: var(--muted); }
+    .do a { margin-top: auto; padding-top: .4rem; font-weight: 700; color: var(--teal-ink); text-underline-offset: 4px; }
+    @media (max-width: 860px) { .does { grid-template-columns: minmax(0, 1fr); } }
 
-    .hero-image-wrapper::before {
-      content: '';
-      position: absolute;
-      top: -15px; right: -15px;
-      width: 100%; height: 100%;
-      border: 1px solid var(--accent);
-      border-radius: var(--radius);
-      pointer-events: none;
-    }
+    /* Timeline */
+    .timeline { list-style: none; display: grid; gap: 1rem; }
+    .job { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 1.25rem; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem 1.5rem; }
+    .job .when { font-weight: 700; }
+    .job .when small { display: block; font-weight: 500; color: var(--muted); font-size: .9rem; }
+    .job h3 { font-size: 1.25rem; font-weight: 800; line-height: 1.25; }
+    .job h3 span { color: var(--muted); font-weight: 600; }
+    .job ul.pts { list-style: none; display: grid; gap: .35rem; margin: .55rem 0 .85rem; max-width: 74ch; }
+    .job ul.pts li { padding-left: 1.2rem; position: relative; color: var(--text); }
+    .job ul.pts li::before { content: ''; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); }
+    @media (max-width: 640px) { .job { grid-template-columns: minmax(0, 1fr); gap: .3rem; } }
 
-    /* ✅ Grey by default + color on hover */
-    .hero-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      position: relative;
-      z-index: 1;
+    /* Filters and cards */
+    .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.75rem; }
+    .filters button { border: 1.5px solid var(--line); background: var(--bg); border-radius: 999px; padding: .5rem 1rem; font-weight: 600; font-size: .95rem; cursor: pointer; color: var(--muted); }
+    .filters button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .filters button span { opacity: .65; font-weight: 500; margin-left: .3rem; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; }
+    @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+    .card { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; text-align: left; cursor: pointer; padding: 0; transition: box-shadow .2s; }
+    .card:hover { box-shadow: 0 18px 40px -24px rgba(11,31,51,.45); border-color: #C9D3DE; }
+    .card.big { grid-column: span 2; flex-direction: row; }
+    .card.big .thumb { flex: 1.35; aspect-ratio: auto; min-height: 100%; }
+    .card.big .body { flex: 1; justify-content: center; }
+    .card.big .thumb img { object-position: left top; }
+    .card.wide { grid-column: 1 / -1; }
+    .card.wide .thumb { flex: 2; }
+    @media (max-width: 1000px) { .card.big { flex-direction: column; } .card.big .thumb { aspect-ratio: 16 / 10; flex: none; min-height: 0; } }
+    @media (max-width: 640px) { .card.big { grid-column: auto; } }
+    .thumb { position: relative; aspect-ratio: 16 / 10; background: var(--navy); overflow: hidden; width: 100%; display: block; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .thumb img.tall { object-fit: contain; }
+    .thumb .play { position: absolute; left: .8rem; bottom: .8rem; display: inline-flex; align-items: center; gap: .4rem; background: rgba(11,31,51,.88); color: #fff; font-size: .82rem; font-weight: 700; padding: .35rem .75rem; border-radius: 999px; }
+    .thumb .play svg { width: 11px; height: 11px; color: var(--teal); }
+    .body { padding: 1.2rem 1.3rem 1.35rem; display: flex; flex-direction: column; gap: .55rem; flex: 1; width: 100%; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap; }
+    .kind { font-size: .875rem; color: var(--muted); font-weight: 500; }
+    .chip { display: inline-flex; align-items: center; gap: .4rem; font-size: .8rem; font-weight: 700; padding: .22rem .65rem; border-radius: 999px; white-space: nowrap; }
+    .chip i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .chip.live { background: var(--teal-soft); color: var(--teal-ink); }
+    .chip.beta { background: var(--amber-soft); color: var(--amber); }
+    .chip.bank { background: var(--violet-soft); color: var(--violet); }
+    .chip.wip { background: var(--soft); color: var(--muted); }
+    .card .ttl { display: block; font-size: 1.35rem; line-height: 1.2; font-weight: 800; letter-spacing: -.01em; }
+    .card .plain { display: block; color: var(--text); }
+    .card .more { display: block; margin-top: auto; padding-top: .35rem; font-weight: 700; color: var(--teal-ink); font-size: .95rem; }
 
-      filter: grayscale(100%);
-      transition: filter 0.35s ease, transform 0.6s ease;
-      transform: scale(1.01);
-    }
-    .hero-image:hover img {
-      filter: grayscale(0%);
-      transform: scale(1.03);
-    }
+    /* Drawn visuals for confidential or early projects */
+    .illu { position: absolute; inset: 0; display: grid; place-items: center; padding: 1.2rem; background: linear-gradient(160deg, var(--navy) 0%, #12385A 100%); color: #fff; }
+    .flow { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; justify-content: center; max-width: 420px; }
+    .flow span { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); padding: .45rem .7rem; border-radius: 10px; font-size: .85rem; font-weight: 600; }
+    .flow span.hot { background: var(--teal); color: var(--navy); border-color: var(--teal); }
+    .flow em { font-style: normal; opacity: .6; }
+    .score { width: 100%; max-width: 320px; background: #fff; color: var(--navy); border-radius: 12px; padding: .85rem 1rem; box-shadow: 0 12px 30px -16px rgba(0,0,0,.5); font-size: .85rem; }
+    .score div { display: flex; justify-content: space-between; padding: .28rem 0; border-bottom: 1px solid var(--line); }
+    .score div:last-of-type { border: 0; font-weight: 800; }
+    .score .bar { display: block; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #1FB5A6 0%, #F2C14E 55%, #E5484D 100%); margin-top: .5rem; position: relative; }
+    .score .bar::after { content: ''; position: absolute; left: 28%; top: -4px; width: 4px; height: 16px; background: var(--navy); border-radius: 2px; }
+    .woe { width: 100%; max-width: 320px; font-size: .82rem; background: #061322; border-radius: 12px; padding: .8rem 1rem; }
+    .woe div { display: grid; grid-template-columns: 1fr 70px; gap: .6rem; align-items: center; padding: .22rem 0; }
+    .woe div span:last-child { height: 8px; border-radius: 4px; background: var(--teal); }
+    .woe b { display: block; font-weight: 700; margin-bottom: .3rem; color: #CFE3F5; }
+    .map { position: relative; width: 100%; height: 100%; }
+    .map i { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 5px rgba(31,181,166,.25); }
 
-    .hero-photo-caption{
-      position: absolute;
-      left: 12px;
-      bottom: 12px;
-      font-size: 0.75rem;
-      color: var(--white);
-      background: rgba(10,10,10,0.55);
-      padding: 0.35rem 0.6rem;
-      border: 1px solid rgba(255,255,255,0.15);
-      border-radius: 999px;
-      backdrop-filter: blur(6px);
-      z-index: 2;
-      letter-spacing: 0.02em;
-    }
+    /* Project dialog */
+    dialog.proj { width: min(1080px, 96vw); max-height: 92vh; border: 0; border-radius: 22px; padding: 0; color: var(--ink); background: var(--bg); margin: auto; }
+    dialog.proj::backdrop { background: rgba(11,31,51,.72); }
+    .proj-in { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); max-height: 92vh; }
+    .viewer { background: var(--navy); padding: 1rem; display: flex; flex-direction: column; gap: .75rem; overflow: auto; }
+    .stage { border-radius: 12px; overflow: hidden; background: #061322; aspect-ratio: 16 / 10; position: relative; max-height: 70vh; }
+    .stage img, .stage video { width: 100%; height: 100%; object-fit: contain; }
+    .thumbs { display: flex; gap: .5rem; overflow-x: auto; padding-bottom: .2rem; }
+    .thumbs button { flex: none; width: 92px; height: 60px; border-radius: 8px; overflow: hidden; border: 2px solid transparent; padding: 0; cursor: pointer; background: #061322; position: relative; }
+    .thumbs button[aria-current="true"] { border-color: var(--teal); }
+    .thumbs img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .thumbs .vtag { position: absolute; right: 4px; bottom: 4px; background: var(--teal); color: var(--navy); font-size: .65rem; font-weight: 800; padding: 0 .3rem; border-radius: 4px; }
+    .info { padding: 1.6rem 4rem 1.8rem 1.6rem; overflow: auto; display: flex; flex-direction: column; gap: 1.1rem; }
+    .info h2 { font-size: 1.9rem; line-height: 1.1; font-weight: 800; letter-spacing: -.02em; }
+    .info .plain { font-size: 1.1rem; color: var(--text); }
+    .info h3 { font-size: .95rem; font-weight: 700; color: var(--teal-ink); margin-bottom: .25rem; }
+    .info p { color: var(--text); }
+    .facts { list-style: none; display: grid; gap: .4rem; }
+    .facts li { padding-left: 1.3rem; position: relative; color: var(--text); }
+    .facts li::before { content: ''; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); }
+    .tags { display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; }
+    .tags li { font-size: .8rem; font-weight: 500; background: var(--soft); color: var(--muted); padding: .2rem .55rem; border-radius: 6px; }
+    .links { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .close { position: absolute; top: .8rem; right: .8rem; z-index: 2; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #fff; cursor: pointer; display: grid; place-items: center; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+    .close svg { width: 18px; height: 18px; }
+    @media (max-width: 860px) { .proj-in { grid-template-columns: minmax(0, 1fr); overflow: auto; } .viewer, .info { overflow: visible; } }
 
-    .hero-scroll {
-      position: absolute;
-      bottom: var(--space-lg);
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: var(--space-sm);
-      opacity: 0;
-      animation: fadeUp 0.8s ease forwards 1.2s;
-      pointer-events: none;
-    }
-    .hero-scroll span { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--gray-light); }
-    .scroll-line {
-      width: 1px;
-      height: 50px;
-      background: linear-gradient(to bottom, var(--accent), transparent);
-      animation: scrollPulse 2s ease infinite;
-    }
-    @keyframes scrollPulse {
-      0%, 100% { opacity: 1; transform: scaleY(1); }
-      50% { opacity: 0.5; transform: scaleY(0.8); }
-    }
+    /* Education */
+    .edu { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 1rem; }
+    .school { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; display: flex; flex-direction: column; gap: .45rem; }
+    .school.main { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .school .when { font-weight: 700; color: var(--teal-ink); font-size: .95rem; }
+    .school.main .when { color: var(--teal); }
+    .school h3 { font-size: 1.3rem; line-height: 1.2; font-weight: 800; }
+    .school .deg { font-weight: 600; }
+    .school p { color: var(--text); }
+    .school.main p { color: #C9D6E3; }
+    .extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .extra { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.3rem; }
+    .extra h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: .3rem; }
+    .extra p { color: var(--text); }
+    @media (max-width: 900px) { .edu, .extras { grid-template-columns: minmax(0, 1fr); } }
 
-    /* Numbers */
-    .numbers {
-      background: var(--cream);
-      padding: var(--space-xl) var(--space-lg);
-      min-height: auto;
-    }
-    .numbers-grid {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: var(--space-lg);
-    }
-    .number-item {
-      text-align: center;
-      opacity: 0;
-      transform: translateY(30px);
-      transition: all 0.6s ease;
-    }
-    .number-item.visible { opacity: 1; transform: translateY(0); }
-    .number-value {
-      font-family: var(--font-display);
-      font-size: clamp(2.5rem, 5vw, 4rem);
-      color: var(--accent);
-      line-height: 1;
-      margin-bottom: var(--space-xs);
-    }
-    .number-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gray); }
-
-    /* About */
-    .about {
-      background: var(--white);
-      padding: var(--space-2xl) var(--space-lg);
-      min-height: auto;
-    }
-    .about-content { max-width: 860px; margin: 0 auto; }
-    .about-label {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      color: var(--accent);
-      margin-bottom: var(--space-md);
-    }
-    .about-text {
-      font-family: var(--font-display);
-      font-size: clamp(1.4rem, 3.5vw, 2.2rem);
-      line-height: 1.5;
-      font-weight: 400;
-    }
-    .about-text em { font-style: italic; color: var(--accent); }
-    .centralien-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
-      background: var(--cream);
-      padding: 0.4rem 0.8rem;
-      border-radius: 100px;
-      font-size: 0.75rem;
-      color: var(--gray);
-      margin-top: var(--space-lg);
-    }
-
-    /* Experience */
-    .experience {
-      background: var(--black);
-      color: var(--white);
-      padding: var(--space-2xl) var(--space-lg);
-      min-height: auto;
-    }
-    .experience-header {
-      max-width: 1200px;
-      margin: 0 auto var(--space-xl);
-    }
-    .experience-title {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 4vw, 3.5rem);
-      font-weight: 400;
-    }
-    .experience-list { max-width: 1200px; margin: 0 auto; }
-
-    .experience-item {
-      border-top: 1px solid rgba(255,255,255,0.1);
-      padding: var(--space-lg) 0;
-      display: grid;
-      grid-template-columns: 180px 1fr 130px;
-      gap: var(--space-lg);
-      align-items: start;
-      opacity: 0;
-      transform: translateY(20px);
-      transition: all 0.6s ease;
-    }
-    .experience-item.visible { opacity: 1; transform: translateY(0); }
-    .experience-item:last-child { border-bottom: 1px solid rgba(255,255,255,0.1); }
-
-    .exp-company {
-      font-family: var(--font-display);
-      font-size: 1.3rem;
-      font-style: italic;
-      color: var(--accent-light);
-    }
-
-    .exp-role {
-      font-size: 1.1rem;
-      font-weight: 500;
-      margin-bottom: var(--space-sm);
-      color: var(--white);
-    }
-
-    /* ✅ role row for EDF button near title */
-    .exp-role-row{
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-      margin-bottom: var(--space-sm);
-    }
-    .exp-role-row .exp-role{
-      margin-bottom: 0; /* override default margin */
-    }
-
-    .exp-story {
-      color: var(--gray-light);
-      font-size: 0.95rem;
-      line-height: 1.75;
-    }
-    .exp-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-top: var(--space-sm);
-      align-items: center;
-    }
-    .exp-tags span {
-      font-size: 0.7rem;
-      padding: 0.25rem 0.5rem;
-      background: rgba(196, 93, 58, 0.15);
-      color: var(--accent-light);
-      border-radius: 3px;
-    }
-    .exp-meta { text-align: right; }
-    .exp-date { font-size: 0.8rem; color: var(--gray-light); margin-bottom: var(--space-xs); }
-    .exp-type {
-      font-size: 0.65rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      padding: 0.25rem 0.5rem;
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      border-radius: 4px;
-      display: inline-block;
-    }
-
-    /* ✅ Recommendation button */
-    .exp-rec-btn {
-      font-size: 0.72rem;
-      padding: 0.35rem 0.65rem;
-      border-radius: 8px;
-      border: 1px solid rgba(196, 93, 58, 0.95);
-      background: rgba(196, 93, 58, 0.95);
-      color: var(--white);
-      cursor: pointer;
-      transition: all 0.25s ease;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      white-space: nowrap;
-      line-height: 1;
-    }
-    .exp-rec-btn:hover {
-      background: var(--white);
-      color: var(--black);
-      border-color: var(--white);
-      transform: translateY(-1px);
-    }
-    .exp-rec-btn svg { width: 14px; height: 14px; }
-
-    /* Recommendation dialog */
-    .rec-dialog {
-      width: min(980px, calc(100vw - 2rem));
-      border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 16px;
-      background: rgba(10,10,10,0.95);
-      color: var(--white);
-      padding: 0;
-      box-shadow: 0 30px 90px rgba(0,0,0,0.45);
-    }
-    .rec-dialog::backdrop {
-      background: rgba(0,0,0,0.7);
-      backdrop-filter: blur(6px);
-    }
-    .rec-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1rem 1.1rem;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-    .rec-title {
-      font-family: var(--font-display);
-      font-size: 1.2rem;
-      font-style: italic;
-      color: var(--accent-light);
-    }
-    .rec-actions {
-      display: flex;
-      gap: 0.6rem;
-      align-items: center;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-    .rec-link, .rec-close {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      border-radius: 10px;
-      border: 1px solid rgba(196, 93, 58, 0.75);
-      padding: 0.55rem 0.8rem;
-      background: transparent;
-      color: var(--accent-light);
-      text-decoration: none;
-      cursor: pointer;
-      transition: all 0.25s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      white-space: nowrap;
-    }
-    .rec-link:hover, .rec-close:hover {
-      background: rgba(196, 93, 58, 0.15);
-      color: var(--white);
-      transform: translateY(-1px);
-    }
-    .rec-body {
-      padding: 0;
-      height: min(72vh, 720px);
-    }
-    .rec-iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      border-bottom-left-radius: 16px;
-      border-bottom-right-radius: 16px;
-      background: #111;
-    }
-
-    /* Projects */
-    .projects {
-      background: var(--cream);
-      padding: var(--space-2xl) 0;
-      overflow: hidden;
-      min-height: auto;
-    }
-    .projects-header {
-      max-width: 1200px;
-      margin: 0 auto var(--space-xl);
-      padding: 0 var(--space-lg);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: var(--space-md);
-    }
-    .projects-title {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 4vw, 3.5rem);
-      font-weight: 400;
-    }
-    .projects-nav {
-      display: flex;
-      gap: var(--space-sm);
-    }
-    .projects-nav button {
-      width: 50px;
-      height: 50px;
-      border: 1px solid var(--accent);
-      background: transparent;
-      color: var(--accent);
-      cursor: pointer;
-      transition: all 0.3s ease;
-      font-size: 1.3rem;
-      border-radius: 10px;
-    }
-    .projects-nav button:hover {
-      background: var(--accent);
-      color: var(--white);
-    }
-
-    .projects-viewport {
-      overflow: hidden;
-      padding: 0 var(--space-lg);
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .projects-track {
-      display: flex;
-      gap: var(--space-md);
-      transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
-      cursor: grab;
-      user-select: none;
-      will-change: transform;
-      touch-action: pan-y;
-    }
-    .projects-track:active { cursor: grabbing; }
-
-    .project-card {
-      min-width: 380px;
-      background: var(--white);
-      border-radius: var(--radius);
-      overflow: hidden;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      box-shadow: var(--shadow-sm);
-    }
-    .project-card:hover {
-      transform: translateY(-8px);
-      box-shadow: var(--shadow-md);
-    }
-    .project-img-wrapper { overflow: hidden; }
-    .project-img {
-      width: 100%;
-      height: 200px;
-      object-fit: cover;
-      transition: transform 0.5s ease;
-      display: block;
-    }
-    .project-card:hover .project-img { transform: scale(1.05); }
-    .project-content { padding: var(--space-md); }
-    .project-subtitle {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--accent);
-      margin-bottom: var(--space-xs);
-    }
-    .project-title {
-      font-family: var(--font-display);
-      font-size: 1.2rem;
-      margin-bottom: var(--space-sm);
-      color: var(--black);
-    }
-    .project-desc {
-      font-size: 0.85rem;
-      color: var(--gray);
-      line-height: 1.6;
-      margin-bottom: var(--space-sm);
-    }
-    .project-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.3rem;
-      margin-bottom: var(--space-sm);
-    }
-    .project-tags span {
-      font-size: 0.65rem;
-      padding: 0.25rem 0.5rem;
-      background: var(--cream);
-      color: var(--gray);
-      border-radius: 3px;
-    }
-    .project-link {
-      font-size: 0.8rem;
-      color: var(--accent);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      font-weight: 500;
-      transition: gap 0.3s ease;
-    }
-    .project-link:hover { gap: 0.6rem; }
+    /* First projects */
+    .old { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
+    @media (max-width: 1100px) { .old { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 700px) { .old { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 460px) { .old { grid-template-columns: minmax(0, 1fr); } }
+    .o { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .o img { aspect-ratio: 16 / 10; object-fit: cover; width: 100%; }
+    .o div { padding: .9rem 1rem 1.1rem; display: flex; flex-direction: column; gap: .4rem; flex: 1; }
+    .o h3 { font-size: 1.02rem; line-height: 1.25; font-weight: 700; }
+    .o p { font-size: .9rem; color: var(--muted); }
+    .o a { margin-top: auto; font-weight: 700; font-size: .9rem; color: var(--teal-ink); text-underline-offset: 3px; }
 
     /* Skills */
-    .skills {
-      background: var(--white);
-      padding: var(--space-2xl) var(--space-lg);
-      min-height: auto;
-    }
-    .skills-content { max-width: 1200px; margin: 0 auto; }
-    .skills-title {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 4vw, 3.5rem);
-      font-weight: 400;
-      margin-bottom: var(--space-xl);
-    }
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--space-md);
-    }
-    .skill-category {
-      padding: var(--space-md);
-      background: var(--cream);
-      border-radius: 10px;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-    .skill-category:hover { transform: translateY(-4px); box-shadow: 0 15px 30px rgba(0,0,0,0.06); }
-    .skill-category-title {
-      font-family: var(--font-display);
-      font-size: 1.1rem;
-      font-style: italic;
-      color: var(--accent);
-      margin-bottom: var(--space-sm);
-      padding-bottom: var(--space-xs);
-      border-bottom: 1px solid rgba(0,0,0,0.08);
-    }
-    .skill-list { list-style: none; }
-    .skill-list li { font-size: 0.85rem; color: var(--gray); padding: 0.3rem 0; }
-
-    /* Certifications */
-    .certifications {
-      background: var(--black);
-      color: var(--white);
-      padding: var(--space-xl) var(--space-lg);
-      min-height: auto;
-    }
-    .certifications-content { max-width: 1200px; margin: 0 auto; }
-    .certifications-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.5rem, 3vw, 2.5rem);
-      font-weight: 400;
-      text-align: center;
-      margin-bottom: var(--space-lg);
-    }
-    .certifications-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--space-md);
-    }
-    .cert-card {
-      background: rgba(255,255,255,0.05);
-      padding: var(--space-md);
-      border-radius: 14px;
-      text-align: center;
-      transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
-      border: 1px solid rgba(255,255,255,0.1);
-    }
-    .cert-card:hover {
-      transform: translateY(-4px);
-      background: rgba(255,255,255,0.08);
-      border-color: var(--accent);
-    }
-    .cert-card img {
-      width: 60px;
-      height: 60px;
-      object-fit: contain;
-      margin: 0 auto var(--space-sm);
-      display: block;
-    }
-    .cert-name {
-      font-family: var(--font-display);
-      font-size: 0.95rem;
-      color: var(--white);
-      margin-bottom: 0.25rem;
-    }
-    .cert-issuer { font-size: 0.7rem; color: var(--gray-light); text-transform: uppercase; letter-spacing: 0.03em; }
-
-    /* Venture */
-    .venture {
-      background: var(--white);
-      padding: var(--space-2xl) var(--space-lg);
-      min-height: auto;
-    }
-    .venture-content { max-width: 750px; margin: 0 auto; text-align: center; }
-    .venture-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--accent); margin-bottom: var(--space-sm); }
-    .venture-name {
-      font-family: var(--font-display);
-      font-size: clamp(2.5rem, 7vw, 5rem);
-      font-weight: 400;
-      margin-bottom: var(--space-xs);
-    }
-    .venture-role { font-size: 1rem; color: var(--gray); margin-bottom: var(--space-lg); }
-    .venture-desc { font-size: 1rem; line-height: 1.8; color: var(--black); margin-bottom: var(--space-lg); }
-    .venture-tags { display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: var(--space-lg); }
-    .venture-tag { font-size: 0.75rem; padding: 0.4rem 0.8rem; background: var(--cream); border-radius: 100px; color: var(--gray); }
-    .coming-soon {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-sm);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--accent);
-      padding: 0.6rem 1.2rem;
-      border: 1px solid var(--accent);
-      border-radius: 100px;
-    }
-    .coming-soon::before {
-      content: '';
-      width: 6px; height: 6px;
-      background: var(--accent);
-      border-radius: 50%;
-      animation: pulse 1.5s ease infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
-    }
-
-    /* Blog */
-    .blog {
-      background: var(--cream);
-      padding: var(--space-xl) var(--space-lg);
-      min-height: auto;
-    }
-    .blog-content { max-width: 800px; margin: 0 auto; text-align: center; }
-    .blog-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.5rem, 3vw, 2.5rem);
-      font-weight: 400;
-      margin-bottom: var(--space-sm);
-    }
-    .blog-subtitle { color: var(--gray); font-size: 0.95rem; margin-bottom: var(--space-lg); }
-    .blog-platforms {
-      display: flex;
-      justify-content: center;
-      gap: var(--space-md);
-      margin-bottom: var(--space-lg);
-      flex-wrap: wrap;
-    }
-    .blog-platform {
-      display: flex;
-      align-items: center;
-      gap: var(--space-xs);
-      padding: 0.75rem 1.5rem;
-      background: var(--white);
-      border-radius: 100px;
-      text-decoration: none;
-      color: var(--gray);
-      font-size: 0.9rem;
-      transition: transform 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
-    }
-    .blog-platform:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-      color: var(--accent);
-    }
-    .blog-platform svg { width: 22px; height: 22px; }
+    .skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .skill { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 1.2rem 1.3rem; }
+    .skill h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: .35rem; }
+    .skill p { color: var(--muted); font-size: .96rem; }
+    .certs { display: flex; flex-wrap: wrap; gap: .6rem; list-style: none; margin-top: 1.5rem; }
+    .certs li { display: flex; align-items: center; gap: .55rem; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: .3rem .9rem .3rem .3rem; font-size: .9rem; }
+    .certs img { width: 28px; height: 28px; border-radius: 50%; object-fit: contain; background: #fff; }
+    @media (max-width: 860px) { .skills { grid-template-columns: minmax(0, 1fr); } }
 
     /* Contact */
-    .contact {
-      background: var(--black);
-      color: var(--white);
-      padding: var(--space-2xl) var(--space-lg);
-      text-align: center;
-      min-height: auto;
-    }
-    .contact-content { max-width: 700px; margin: 0 auto; }
-    .contact-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.8rem, 5vw, 3rem);
-      font-weight: 400;
-      margin-bottom: var(--space-sm);
-    }
-    .contact-title em { font-style: italic; color: var(--accent); }
-    .contact-text { color: var(--gray-light); margin-bottom: var(--space-md); font-size: 1rem; }
-    .contact-availability {
-      display: inline-block;
-      background: rgba(196, 93, 58, 0.2);
-      color: var(--accent-light);
-      padding: 0.4rem 0.8rem;
-      border-radius: 100px;
-      font-size: 0.8rem;
-      margin-bottom: var(--space-lg);
-    }
-    .contact-email {
-      font-family: var(--font-display);
-      font-size: clamp(1.1rem, 2.5vw, 1.6rem);
-      color: var(--white);
-      text-decoration: none;
-      border-bottom: 2px solid var(--accent);
-      padding-bottom: 0.25rem;
-      transition: color 0.3s ease;
-    }
-    .contact-email:hover { color: var(--accent); }
-    .contact-links { display: flex; justify-content: center; gap: var(--space-lg); margin-top: var(--space-xl); flex-wrap: wrap; }
-    .contact-link {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--gray-light);
-      text-decoration: none;
-      transition: color 0.3s ease;
-      white-space: nowrap;
-    }
-    .contact-link:hover { color: var(--accent); }
+    .contact { background: var(--navy); color: #fff; padding: clamp(3.5rem, 7vw, 6rem) 0 2.5rem; }
+    .contact-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 2.5rem; align-items: end; }
+    .contact h2 { font-size: clamp(2rem, 4.5vw, 3.3rem); line-height: 1.08; letter-spacing: -.02em; font-weight: 800; }
+    .contact p { margin-top: 1rem; color: #B9C9D9; font-size: 1.1rem; max-width: 46ch; }
+    .contact-list { display: grid; gap: .6rem; }
+    .contact-list a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .95rem 1.1rem; border-radius: 12px; background: var(--navy-2); text-decoration: none; font-weight: 700; }
+    .contact-list a span { color: #8FA6BD; font-weight: 500; font-size: .92rem; overflow-wrap: anywhere; text-align: right; }
+    .contact-list a:hover { background: #1B3958; }
+    .contact-list a.main { background: var(--teal); color: var(--navy); }
+    .contact-list a.main span { color: #0B3A36; }
+    .foot { margin-top: 3.5rem; padding-top: 1.2rem; border-top: 1px solid #24405C; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; color: #8FA6BD; font-size: .9rem; }
+    .contact :focus-visible { outline-color: #fff; }
+    @media (max-width: 860px) { .contact-grid { grid-template-columns: minmax(0, 1fr); } }
 
-    footer {
-      background: var(--black);
-      color: var(--gray);
-      padding: var(--space-md) var(--space-lg);
-      text-align: center;
-      font-size: 0.7rem;
-      border-top: 1px solid rgba(255,255,255,0.1);
-    }
-    .footer-note { color: var(--accent); }
+    /* PDF dialog */
+    dialog.pdf { width: min(920px, 94vw); height: min(88vh, 1000px); border: 0; border-radius: 16px; padding: 0; margin: auto; }
+    dialog.pdf::backdrop { background: rgba(11,31,51,.72); }
+    .pdf-bar { display: flex; justify-content: space-between; align-items: center; padding: .8rem 1rem; border-bottom: 1px solid var(--line); font-weight: 700; gap: 1rem; }
+    .pdf-bar div { display: flex; gap: .5rem; }
+    .pdf-bar .btn { padding: .4rem .85rem; font-size: .875rem; }
+    dialog.pdf iframe { width: 100%; height: calc(100% - 60px); border: 0; }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(25px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (max-width: 1024px) {
-      .hero { grid-template-columns: 1fr; text-align: center; }
-      .hero-image { order: -1; }
-      .hero-image-wrapper { max-width: 280px; margin: 0 auto; }
-      .hero-subtitle { margin: 0 auto var(--space-lg); }
-      .numbers-grid { grid-template-columns: repeat(2, 1fr); }
-      .experience-item { grid-template-columns: 1fr; gap: var(--space-sm); }
-      .exp-meta { text-align: left; display: flex; gap: var(--space-sm); align-items: center; }
-      .skills-grid, .certifications-grid { grid-template-columns: 1fr 1fr; }
-      .project-card { min-width: 320px; }
-      nav { padding: var(--space-md) var(--space-md); }
-    }
-
-    @media (max-width: 768px) {
-      section { padding: var(--space-lg) var(--space-md); }
-      nav { padding: var(--space-sm) var(--space-md); }
-      .nav-links { display: none; }
-      .cursor { display: none; }
-      .skills-grid, .certifications-grid { grid-template-columns: 1fr; }
-      .project-card { min-width: 280px; }
-      .blog-platforms { flex-direction: column; align-items: center; }
-      .projects-viewport { padding: 0 var(--space-md); }
-      .projects-header { padding: 0 var(--space-md); }
-      .rec-body { height: 70vh; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      * { animation: none !important; transition: none !important; }
-      html { scroll-behavior: auto; }
-      .cursor, .grain { display: none !important; }
-    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .card, .btn { transition: none; } }
   </style>
 </head>
-
 <body>
-  <div class="cursor"></div>
-  <div class="grain"></div>
 
-  <nav>
-    <a href="#hero" class="nav-logo">AM.</a>
-    <ul class="nav-links">
-      <li><a href="#about">À propos</a></li>
-      <li><a href="#experience">Parcours</a></li>
-      <li><a href="#projects">Projets</a></li>
-      <li><a href="#skills">Stack</a></li>
-      <li><a href="#venture">Startup</a></li>
-      <li><a href="#blog">Blog</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
-
-  <!-- Hero -->
-  <section class="hero" id="hero">
-    <div class="hero-content">
-      <p class="hero-eyebrow">Data Scientist & Quant Analyst</p>
-      <h1 class="hero-title">
-        <span>Amine</span>
-        <span><em>Moudiri</em></span>
-      </h1>
-
-      <p class="hero-subtitle">
-        Plateformes <strong>GenAI</strong>, modèles de risque <strong>IFRS9</strong>, détection de fraude <strong>ML</strong>.
-        <br />
-        3 ans à mettre des modèles en production dans la banque et l'énergie.
-        <br><br />
-        Quand je ne code pas, je suis probablement en train de faire un <em>trek</em> — altitude, sommets, et bivouacs.
-      </p>
-
-      <a href="assets/CV_MOUDIRI_Amine_CDI_DATAScientist.pdf" download class="hero-cta" aria-label="Télécharger le CV">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-            d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-        </svg>
-        CV
-      </a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/img/About/amine-portrait.jpg" alt="" />Amine Moudiri</a>
+    <nav class="menu" aria-label="Navigation">
+      <a href="#parcours" data-i18n="nav_exp">Expérience</a>
+      <a href="#projets" data-i18n="nav_proj">Projets</a>
+      <a href="#formation" data-i18n="nav_edu">Formation</a>
+      <a href="#competences" data-i18n="nav_skills">Compétences</a>
+    </nav>
+    <div class="top-right">
+      <div class="lang" role="group" aria-label="Langue / Language">
+        <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn primary" href="#contact" data-i18n="nav_contact">Me contacter</a>
     </div>
+  </div>
+</header>
 
-    <div class="hero-image">
-      <div class="hero-image-wrapper">
-        <img src="assets/img/About/aminetoubqal.jpeg" alt="Amine Moudiri" loading="eager" />
-        <span class="hero-photo-caption">Toubqal, 4167m</span>
-      </div>
-    </div>
+<main>
+  <!-- Hero: who, what, proof, where, how to reach -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="id"><img src="assets/img/About/amine-portrait.jpg" alt="Amine Moudiri" /><div><b>Amine Moudiri</b><span>Data Scientist & AI Engineer</span></div></div>
+          <h1 data-i18n="h1">Je crée des outils d'IA qui font gagner du temps.</h1>
+          <p class="hero-text" data-i18n="hero_text">Ingénieur Centrale Casablanca, près de 4 ans d'expérience dans <b>la banque, les paiements et l'énergie</b>. Aujourd'hui chez <b>Attijariwafa Bank</b>, et fondateur de deux produits d'IA.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="assets/CV_Amine_MOUDIRI_Data_Scientist_AI_Engineer_EN.pdf" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+              <span data-i18n="cv_btn">Télécharger mon CV</span>
+            </a>
+            <a class="btn" href="mailto:amine.moudiri3@gmail.com" data-i18n="mail_btn">M'écrire</a>
+          </div>
+          <p class="avail"><i></i><span data-i18n="avail">Ouvert à un CDI en Europe ou au Maroc. Basé à Casablanca, prêt à déménager.</span></p>
+          <p class="roles"><span data-i18n="roles_l">Postes visés</span><span>AI Engineer</span><span>Data Scientist</span><span data-i18n="roles_r">Modélisation du risque de crédit</span></p>
+        </div>
 
-    <div class="hero-scroll" aria-hidden="true">
-      <span>Scroll</span>
-      <div class="scroll-line"></div>
-    </div>
-  </section>
+        <div class="reel" aria-label="Démos vidéo">
+          <div class="reel-screen">
+            <video id="reelVideo" muted playsinline loop preload="metadata"></video>
+          </div>
+          <div class="reel-caption">
+            <p id="reelText" aria-live="polite"></p>
+            <button type="button" id="reelOpen" data-i18n="see_project">Voir le projet</button>
+          </div>
+          <div class="reel-tabs" role="tablist" id="reelTabs"></div>
+        </div>
+      </div>
 
-  <!-- Numbers -->
-  <section class="numbers">
-    <div class="numbers-grid">
-      <div class="number-item">
-        <div class="number-value">3+</div>
-        <div class="number-label">Années</div>
-      </div>
-      <div class="number-item">
-        <div class="number-value">4M</div>
-        <div class="number-label">Clients scorés</div>
-      </div>
-      <div class="number-item">
-        <div class="number-value">-60%</div>
-        <div class="number-label">Temps recherche</div>
-      </div>
-      <div class="number-item">
-        <div class="number-value">-19%</div>
-        <div class="number-label">Chargebacks</div>
+      <div class="proof">
+        <div><strong data-i18n="p1n">~4 ans</strong><span data-i18n="p1">d'expérience : banque, paiements, énergie</span></div>
+        <div><strong>4M+</strong><span data-i18n="p2">clients couverts par mon modèle anti-fraude, 19 % de litiges en moins</span></div>
+        <div><strong>−60 %</strong><span data-i18n="p3">de temps de recherche pour 200 utilisateurs chez EDF</span></div>
+        <div><strong>2</strong><span data-i18n="p4">produits d'IA construits seul, de l'idée à la mise en ligne</span></div>
       </div>
     </div>
-  </section>
+  </div>
 
-  <!-- About -->
-  <section class="about" id="about">
-    <div class="about-content">
-      <p class="about-label">À propos</p>
-      <p class="about-text">
-        Ingénieur <em>Centrale Casablanca</em>, promo 2024. J’ai fait ma césure en tant que project lead sur un sujet de détection de fraude monétique, puis mon PFE sur une plateforme RAG chez <em>EDF</em>.
-        Actuellement Quant Analyst chez <em>Attijariwafa Bank</em>, je conçois des systèmes multi-agents pour automatiser l’analyse de projets d’investissement, de la donnée brute jusqu’à l'aide à la décision.
-        <br><br>
-        Ce qui me plaît : prendre un problème flou, structurer les données, et livrer un modèle qui tourne en prod.
-      </p>
-      <span class="centralien-badge">🎓 Centralien · Groupe Centrale-Supélec</span>
+  <!-- What I do -->
+  <section class="soft">
+    <div class="wrap">
+      <div class="head">
+        <h2 data-i18n="do_h">Ce que je fais, en clair</h2>
+        <p data-i18n="do_p">Trois types de travaux, avec le même objectif : remplacer des heures de travail manuel par un outil fiable.</p>
+      </div>
+      <div class="does">
+        <article class="do">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></span>
+          <h3 data-i18n="do1_h">J'aide une banque à mesurer ses risques</h3>
+          <p data-i18n="do1_p">Chez Attijariwafa Bank, je construis les modèles qui estiment si un client remboursera son crédit, et des assistants IA qui automatisent l'analyse.</p>
+          <a href="#projets" data-jump="banque" data-i18n="do1_a">Voir mon travail en banque</a>
+        </article>
+        <article class="do">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+          <h3 data-i18n="do2_h">Je lance mes propres logiciels</h3>
+          <p data-i18n="do2_p">Un assistant qui écrit et publie des articles pour être trouvé sur Google, une plateforme qui repère les appels d'offres, une app mobile.</p>
+          <a href="#projets" data-jump="produit" data-i18n="do2_a">Voir mes logiciels</a>
+        </article>
+        <article class="do">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
+          <h3 data-i18n="do3_h">J'automatise des tâches répétitives</h3>
+          <p data-i18n="do3_p">Transformer des factures en fichier Excel, ou rédiger une note de crédit à partir de comptes annuels. Chaque chiffre est vérifié.</p>
+          <a href="#projets" data-jump="auto" data-i18n="do3_a">Voir mes automatisations</a>
+        </article>
+      </div>
     </div>
   </section>
 
   <!-- Experience -->
-  <section class="experience" id="experience">
-    <div class="experience-header">
-      <h2 class="experience-title">Parcours</h2>
-    </div>
-
-    <div class="experience-list">
-      <article class="experience-item">
-        <div class="exp-company">Attijariwafa</div>
-        <div class="exp-details">
-          <h3 class="exp-role">Quantitative Risk Analyst</h3>
-          <p class="exp-story">Je bosse sur les modèles PD/LGD/EAD pour les portefeuilles Corporate et PME. Backtesting, calibration, tout le framework IFRS9. À côté, je développe un truc qui m'excite plus : un système multi-agents qui analyse les Business Plans automatiquement.</p>
-          <div class="exp-tags"><span>IFRS9</span><span>Agentic AI</span><span>WoE/IV</span></div>
-        </div>
-        <div class="exp-meta">
-          <div class="exp-date">2025 — now</div>
-          <span class="exp-type">CDI</span>
-        </div>
-      </article>
-
-      <article class="experience-item">
-        <div class="exp-company">EDF</div>
-        <div class="exp-details">
-
-          <!-- ✅ Button near mission title -->
-          <div class="exp-role-row">
-            <h3 class="exp-role">Data Scientist</h3>
-            <button
-              type="button"
-              class="exp-rec-btn"
-              data-rec-pdf="assets/lettre de recommandation.pdf"
-              data-rec-title="Lettre de recommandation — EDF"
-              aria-label="Ouvrir la lettre de recommandation EDF (PDF)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                <path d="M14 2v6h6"/>
-                <path d="M16 13H8"/>
-                <path d="M16 17H8"/>
-              </svg>
-              Lettre EDF
-            </button>
+  <section id="parcours">
+    <div class="wrap">
+      <div class="head">
+        <h2 data-i18n="exp_h">Expérience</h2>
+        <p data-i18n="exp_p">Près de 4 ans à livrer des modèles et des outils d'IA en production, dans la banque, les paiements et l'énergie.</p>
+      </div>
+      <ol class="timeline">
+        <li class="job">
+          <div class="when"><span data-i18n="j1_when">Janv. 2025, aujourd'hui</span><small>Casablanca</small></div>
+          <div>
+            <h3>Data Scientist & AI Engineer <span>Attijariwafa Bank</span></h3>
+            <ul class="pts" data-i18n="j1_pts">
+              <li>Copilote IA sur Databricks qui automatise la mise en production des modèles de risque : préparation des données, contrôles de validation, déploiement et suivi des performances.</li>
+              <li>Modèles PD et LGD des portefeuilles entreprises et PME, avec découpage automatique des variables, explicabilité et détection des dérives.</li>
+              <li>Migration des traitements SAS vers Python, en composants testables et auditables pour les équipes Risque, Finance et Audit.</li>
+              <li>Copilote Investment : agents IA et RAG qui évaluent les business plans et proposent des alternatives financières mieux optimisées.</li>
+            </ul>
+            <ul class="tags"><li>IFRS 9</li><li>Databricks</li><li>MLflow</li><li>Agents IA</li><li>Python, SAS</li></ul>
           </div>
-
-          <p class="exp-story">PFE sur le projet EPR2. 10 000 documents techniques. J'ai monté une plateforme RAG avec un chatbot multimodal — LLM open source + vLLaMA. Tout on-premise. 200 personnes l'utilisent, temps de recherche divisé par 2.5.</p>
-          <div class="exp-tags"><span>RAG</span><span>LangChain</span><span>vLLaMA</span><span>On-premise</span></div>
-        </div>
-        <div class="exp-meta">
-          <div class="exp-date">2024</div>
-          <span class="exp-type">PFE</span>
-        </div>
-      </article>
-
-      <article class="experience-item">
-        <div class="exp-company">M2M Group</div>
-        <div class="exp-details">
-          <h3 class="exp-role">Data Scientist — Lead</h3>
-          <p class="exp-story">Césure d'un an. Refaire le système anti-fraude. Pipeline ML complet : ingestion Kafka, feature engineering, scoring temps réel via FastAPI. 4M clients. -19% chargebacks en 6 mois.</p>
-          <div class="exp-tags"><span>Fraude</span><span>Kafka</span><span>FastAPI</span><span>Docker</span></div>
-        </div>
-        <div class="exp-meta">
-          <div class="exp-date">2022 — 2023</div>
-          <span class="exp-type">Césure</span>
-        </div>
-      </article>
-
-      <article class="experience-item">
-        <div class="exp-company">Labo MIDAS</div>
-        <div class="exp-details">
-          <h3 class="exp-role">ML Research Engineer</h3>
-          <p class="exp-story">Stage recherche. Simuler des évacuations de foule. U-Net pour extraire les bâtiments depuis des images satellites de Marrakech (IoU 0.81). Agents RL pour simuler les comportements de panique.</p>
-          <div class="exp-tags"><span>U-Net</span><span>Deep Q-Learning</span><span>PyTorch</span></div>
-        </div>
-        <div class="exp-meta">
-          <div class="exp-date">2022</div>
-          <span class="exp-type">Stage</span>
-        </div>
-      </article>
+        </li>
+        <li class="job">
+          <div class="when"><span data-i18n="j2_when">Mai à nov. 2024</span><small data-i18n="j2_where">Tours, France</small></div>
+          <div>
+            <h3>Data Scientist <span>EDF, projet EPR2</span></h3>
+            <ul class="pts" data-i18n="j2_pts">
+              <li>Conception et pilotage d'un chatbot RAG multimodal, entièrement hébergé chez EDF, qui guide les équipes dans le logiciel 3DEXPERIENCE.</li>
+              <li>Plus de 10 000 documents, schémas, scans et vidéos indexés, réponses avec sources, aucune donnée envoyée à l'extérieur.</li>
+              <li>Déployé auprès de 200 personnes : 60 % de temps en moins pour trouver une procédure ou une documentation.</li>
+              <li>Présentation de l'avancement à l'état-major du projet EPR2 au bout de deux mois. L'outil est toujours utilisé.</li>
+            </ul>
+            <blockquote class="quote"><p data-i18n="q_p">« Amine comprend très vite, est pro-actif et toujours force de proposition. Il ne vient jamais avec des problèmes sans proposition de solution afférentes. »</p><footer><b>Xavier Rabit</b>, <span data-i18n="q_role">responsable du pôle Outils et Data, projet EPR2, EDF</span></footer></blockquote>
+            <ul class="tags"><li>RAG</li><li>LangChain</li><li>Llama 3</li><li>vLLM</li></ul>
+            <button type="button" class="btn" style="margin-top:.9rem" data-pdf="assets/lettre de recommandation.pdf" data-i18n="edf_letter">Lire la lettre de recommandation d'EDF</button>
+          </div>
+        </li>
+        <li class="job">
+          <div class="when"><span data-i18n="j3_when">Sept. 2022 à sept. 2023</span><small>Casablanca</small></div>
+          <div>
+            <h3>Data Scientist <span>M2M Group</span></h3>
+            <ul class="pts" data-i18n="j3_pts">
+              <li>Remplacement d'un moteur anti-fraude à base de règles par un modèle en temps réel, sur plus de 4 millions de clients.</li>
+              <li>Précision de 0,89 et rappel de 0,76 : 19 % de litiges (chargebacks) en moins dans les 6 mois suivant la mise en production.</li>
+            </ul>
+            <ul class="tags"><li>Kafka</li><li>FastAPI</li><li>Docker</li><li>XGBoost</li></ul>
+          </div>
+        </li>
+        <li class="job">
+          <div class="when">2022<small data-i18n="j4_kind">Stage de recherche</small></div>
+          <div>
+            <h3><span data-i18n="j4_title" style="color:inherit;font-weight:800">Ingénieur de recherche en IA</span> <span>Labo MIDAS</span></h3>
+            <ul class="pts" data-i18n="j4_pts">
+              <li>Simulation d'évacuations de foule à Marrakech : détection des bâtiments sur images satellite (IoU de 0,81) et agents qui reproduisent les comportements de panique.</li>
+            </ul>
+            <ul class="tags"><li>U-Net</li><li>Reinforcement learning</li><li>PyTorch</li></ul>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
   <!-- Projects -->
-  <section class="projects" id="projects">
-    <div class="projects-header">
-      <h2 class="projects-title">Projets</h2>
-      <div class="projects-nav">
-        <button type="button" onclick="slideProjects(-1)" aria-label="Projets précédents">←</button>
-        <button type="button" onclick="slideProjects(1)" aria-label="Projets suivants">→</button>
+  <section id="projets" class="soft">
+    <div class="wrap">
+      <div class="head">
+        <h2 data-i18n="proj_h">Projets</h2>
+        <p data-i18n="proj_p">Cliquez sur un projet pour voir la démo vidéo, les captures d'écran et le résultat.</p>
       </div>
+      <div class="filters" id="filters" role="group"></div>
+      <div class="grid" id="grid"></div>
     </div>
+  </section>
 
-    <div class="projects-viewport" aria-label="Carousel de projets">
-      <div class="projects-track" id="projectsTrack">
-        <article class="project-card">
-          <div class="project-img-wrapper">
-            <img src="assets/img/Portfolio/GKBMP7XM3DYYOSKA5LHHSROEOY.jpg" alt="Navigation Malvoyants" class="project-img" loading="lazy" />
-          </div>
-          <div class="project-content">
-            <p class="project-subtitle">Computer Vision · Real-time</p>
-            <h3 class="project-title">Navigation pour Malvoyants</h3>
-            <p class="project-desc">Système d'analyse du trafic en temps réel avec YOLOv5. Précision 90%, avertissement sonore &lt; 1s.</p>
-            <div class="project-tags"><span>PyTorch</span><span>OpenCV</span><span>YOLOv5</span><span>Jetson</span></div>
-            <a href="https://github.com/amoudiri/traffic-system" target="_blank" rel="noopener noreferrer" class="project-link">Voir le code →</a>
-          </div>
+  <!-- Education -->
+  <section id="formation">
+    <div class="wrap">
+      <div class="head">
+        <h2 data-i18n="edu_h">Formation</h2>
+        <p data-i18n="edu_p">Un diplôme d'ingénieur généraliste spécialisé en data science, après deux ans de classes préparatoires.</p>
+      </div>
+      <div class="edu">
+        <article class="school main">
+          <span class="when">2020 – 2024</span>
+          <h3>École Centrale Casablanca</h3>
+          <span class="deg" data-i18n="ecc_deg">Diplôme d'ingénieur, spécialisation Data Science</span>
+          <p data-i18n="ecc_p">École du Groupe Centrale-Supélec. Formation généraliste : mathématiques appliquées, informatique, gestion de projet, puis spécialisation en science des données.</p>
         </article>
-
-        <article class="project-card">
-          <div class="project-img-wrapper">
-            <img src="assets/img/Portfolio/portfolio11.jpg" alt="Détection de logos" class="project-img" loading="lazy" />
-          </div>
-          <div class="project-content">
-            <p class="project-subtitle">Deep Learning · Ensemble</p>
-            <h3 class="project-title">Détection de Logos à Grande Échelle</h3>
-            <p class="project-desc">Algorithmes d'ensemble YOLO (bagging + boosting). 87.5% précision sur Flickr-32.</p>
-            <div class="project-tags"><span>PyTorch</span><span>YOLO</span><span>Ensemble</span></div>
-            <a href="#" class="project-link">Voir le rapport →</a>
-          </div>
+        <article class="school">
+          <span class="when">2022</span>
+          <h3>École Centrale de Lyon</h3>
+          <span class="deg" data-i18n="ecl_deg">Semestre d'échange académique</span>
+          <p data-i18n="ecl_p">Un semestre en France, dans le cadre des échanges entre écoles Centrale.</p>
         </article>
-
-        <article class="project-card">
-          <div class="project-img-wrapper">
-            <img src="assets/img/Portfolio/portfolio7.jpg" alt="Colorisation" class="project-img" loading="lazy" />
-          </div>
-          <div class="project-content">
-            <p class="project-subtitle">CNN · Generative</p>
-            <h3 class="project-title">Colorisation par Autoencoder</h3>
-            <p class="project-desc">Autoencoder 11 couches avec connexions résiduelles. Entraîné sur 10k images, déployé sur Streamlit.</p>
-            <div class="project-tags"><span>TensorFlow</span><span>CNN</span><span>Streamlit</span></div>
-            <a href="https://share.streamlit.io/kunjmehta/autoencoder-colorizer/app.py" target="_blank" rel="noopener noreferrer" class="project-link">Démo live →</a>
-          </div>
+        <article class="school">
+          <span class="when">2018 – 2020</span>
+          <h3 data-i18n="cpge_h">Classes préparatoires MP, Safi</h3>
+          <span class="deg" data-i18n="cpge_deg">Mathématiques et physique</span>
+          <p data-i18n="cpge_p">Classé dans les 4 % meilleurs au concours national commun (CNC) 2020.</p>
         </article>
-
-        <article class="project-card">
-          <div class="project-img-wrapper">
-            <img src="assets/img/Portfolio/portfolio1.jpg" alt="NY Taxi" class="project-img" loading="lazy" />
-          </div>
-          <div class="project-content">
-            <p class="project-subtitle">Big Data · ML</p>
-            <h3 class="project-title">Prédiction Tarifs Taxi NYC</h3>
-            <p class="project-desc">Analyse de 55M trajets. Feature engineering localisation/temps. Random Forest, RMSE 4.28.</p>
-            <div class="project-tags"><span>PySpark</span><span>AWS EMR</span><span>Pandas</span></div>
-            <a href="https://github.com/amoudiri/-NY-Taxi-data" target="_blank" rel="noopener noreferrer" class="project-link">Voir le code →</a>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-img-wrapper">
-            <img src="assets/img/Portfolio/portfolio2.jpg" alt="Assistant FPL" class="project-img" loading="lazy" />
-          </div>
-          <div class="project-content">
-            <p class="project-subtitle">EDA · Web App</p>
-            <h3 class="project-title">Assistant FPL</h3>
-            <p class="project-desc">App Fantasy Premier League. 50+ users actifs. Top 2% mondial parmi 8.2M joueurs en 2020.</p>
-            <div class="project-tags"><span>Streamlit</span><span>Pandas</span><span>API</span></div>
-            <a href="https://github.com/amoudiri/team-maker" target="_blank" rel="noopener noreferrer" class="project-link">Voir le code →</a>
-          </div>
-        </article>
+      </div>
+      <div class="extras">
+        <div class="extra"><h3 data-i18n="lang_h">Langues</h3><p data-i18n="lang_p">Arabe (langue maternelle), français (bilingue), anglais (C1)</p></div>
+        <div class="extra"><h3 data-i18n="lead_h">Engagement</h3><p data-i18n="lead_p">Ambassadeur AMLD Africa de 2022 à 2024 : promotion de l'écosystème du machine learning en Afrique et organisation d'ateliers.</p></div>
       </div>
     </div>
   </section>
 
   <!-- Skills -->
-  <section class="skills" id="skills">
-    <div class="skills-content">
-      <h2 class="skills-title">Stack</h2>
-      <div class="skills-grid">
-        <div class="skill-category">
-          <h3 class="skill-category-title">Risque / Quant</h3>
-          <ul class="skill-list">
-            <li>IFRS9 (PD, LGD, EAD)</li>
-            <li>Stress Testing</li>
-            <li>Backtesting</li>
-            <li>WoE / IV / Scorecards</li>
-            <li>SAS, R</li>
-          </ul>
-        </div>
-        <div class="skill-category">
-          <h3 class="skill-category-title">ML</h3>
-          <ul class="skill-list">
-            <li>scikit-learn, XGBoost</li>
-            <li>PyTorch, TensorFlow</li>
-            <li>Détection d'anomalies</li>
-            <li>Time series</li>
-          </ul>
-        </div>
-        <div class="skill-category">
-          <h3 class="skill-category-title">GenAI / NLP</h3>
-          <ul class="skill-list">
-            <li>LLM, RAG</li>
-            <li>LangChain, LlamaIndex</li>
-            <li>Agents</li>
-            <li>Embeddings, BERT</li>
-          </ul>
-        </div>
-        <div class="skill-category">
-          <h3 class="skill-category-title">Data</h3>
-          <ul class="skill-list">
-            <li>Python, Pandas</li>
-            <li>SQL, Spark, Hive</li>
-            <li>ETL, Pipelines</li>
-          </ul>
-        </div>
-        <div class="skill-category">
-          <h3 class="skill-category-title">MLOps</h3>
-          <ul class="skill-list">
-            <li>Docker, FastAPI</li>
-            <li>MLflow, Kafka</li>
-            <li>GitLab CI/CD</li>
-            <li>AWS</li>
-          </ul>
-        </div>
-        <div class="skill-category">
-          <h3 class="skill-category-title">Vision</h3>
-          <ul class="skill-list">
-            <li>OpenCV, OCR</li>
-            <li>YOLO, U-Net</li>
-            <li>vLLM multimodal</li>
-          </ul>
-        </div>
+  <section id="competences" class="soft">
+    <div class="wrap">
+      <div class="head">
+        <h2 data-i18n="sk_h">Compétences</h2>
+        <p data-i18n="sk_p">Pour les équipes techniques : les outils que j'utilise au quotidien.</p>
       </div>
+      <div class="skills">
+        <div class="skill"><h3 data-i18n="sk1">IA générative et agents</h3><p>RAG, LLM agents, LangGraph, LangChain, prompt engineering, guardrails, embeddings, hybrid search, reranking, FAISS, pgvector, LoRA fine-tuning</p></div>
+        <div class="skill"><h3 data-i18n="sk2">Machine learning et risque</h3><p>Python, scikit-learn, XGBoost, PyTorch, SQL, SAS, PD / LGD / EAD, IFRS 9, auto-binning, explainable AI, model validation, drift monitoring</p></div>
+        <div class="skill"><h3 data-i18n="sk3">Données et MLOps</h3><p>Databricks, MLflow, FastAPI, Kafka, Celery / Redis, PostgreSQL, Docker, Git, CI/CD, pytest, GCP Vertex AI, AWS, on-premise</p></div>
+        <div class="skill"><h3 data-i18n="sk4">Produits web et mobiles</h3><p>Next.js, React, Supabase, Stripe, n8n, OpenRouter, iOS / Android</p></div>
+        <div class="skill"><h3 data-i18n="sk5">Vision et documents</h3><p>OCR, YOLO, U-Net, OpenCV, multimodal RAG</p></div>
+        <div class="skill"><h3 data-i18n="sk6">Pilotage technique</h3><p data-i18n="sk6_p">Architecture IA, feuille de route, projets transverses, relation avec les métiers, encadrement de stagiaires, conformité sécurité et audit</p></div>
+      </div>
+      <ul class="certs">
+        <li><img src="assets/img/Certifications/aws.png" alt="" />AWS Cloud Practitioner</li>
+        <li><img src="assets/img/Certifications/udacity.jpg" alt="" />ML Engineer Nanodegree, Udacity</li>
+        <li><img src="assets/img/Certifications/looker.png" alt="" />LookML Developer, Google</li>
+        <li><img src="assets/img/Certifications/coursera.png" alt="" />Deep Learning Specialization</li>
+        <li><img src="assets/img/Certifications/coursera.png" alt="" />Machine Learning, Stanford</li>
+        <li><img src="assets/img/Certifications/coursera.png" alt="" />Applied Data Science, Michigan</li>
+      </ul>
     </div>
   </section>
 
-  <!-- Certifications -->
-  <section class="certifications" id="certifications">
-    <div class="certifications-content">
-      <h2 class="certifications-title">Certifications</h2>
-      <div class="certifications-grid">
-        <div class="cert-card">
-          <img src="assets/img/Certifications/aws.png" alt="AWS" loading="lazy" />
-          <h3 class="cert-name">AWS Cloud Practitioner</h3>
-          <p class="cert-issuer">Amazon</p>
-        </div>
-        <div class="cert-card">
-          <img src="assets/img/Certifications/udacity.jpg" alt="Udacity" loading="lazy" />
-          <h3 class="cert-name">ML Engineer Nanodegree</h3>
-          <p class="cert-issuer">Udacity</p>
-        </div>
-        <div class="cert-card">
-          <img src="assets/img/Certifications/looker.png" alt="Looker" loading="lazy" />
-          <h3 class="cert-name">LookML Developer</h3>
-          <p class="cert-issuer">Google</p>
-        </div>
-        <div class="cert-card">
-          <img src="assets/img/Certifications/coursera.png" alt="Coursera" loading="lazy" />
-          <h3 class="cert-name">Deep Learning Specialization</h3>
-          <p class="cert-issuer">DeepLearning.AI</p>
-        </div>
-        <div class="cert-card">
-          <img src="assets/img/Certifications/coursera.png" alt="Coursera" loading="lazy" />
-          <h3 class="cert-name">Machine Learning</h3>
-          <p class="cert-issuer">Stanford</p>
-        </div>
-        <div class="cert-card">
-          <img src="assets/img/Certifications/coursera.png" alt="Coursera" loading="lazy" />
-          <h3 class="cert-name">Applied Data Science</h3>
-          <p class="cert-issuer">Michigan</p>
-        </div>
+  <!-- First projects (kept from the previous portfolio) -->
+  <section id="premiers">
+    <div class="wrap">
+      <div class="head">
+        <h2 data-i18n="old_h">Premiers projets</h2>
+        <p data-i18n="old_p">Les projets d'école et perso qui m'ont appris le métier : vision par ordinateur, deep learning et big data.</p>
+      </div>
+      <div class="old">
+        <article class="o"><img src="assets/img/Portfolio/GKBMP7XM3DYYOSKA5LHHSROEOY.jpg" alt="" /><div><h3 data-i18n="o1_h">Navigation pour malvoyants</h3><p data-i18n="o1_p">Une caméra analyse la rue en temps réel et prévient la personne par un son en moins d'une seconde. Précision de 90 %.</p><a href="https://github.com/amoudiri/traffic-system" target="_blank" rel="noopener noreferrer" data-i18n="code">Voir le code</a></div></article>
+        <article class="o"><img src="assets/img/Portfolio/portfolio11.jpg" alt="" /><div><h3 data-i18n="o2_h">Détection de logos</h3><p data-i18n="o2_p">Plusieurs modèles YOLO combinés pour repérer des logos dans des photos. 87,5 % de précision sur Flickr-32.</p></div></article>
+        <article class="o"><img src="assets/img/Portfolio/portfolio7.jpg" alt="" /><div><h3 data-i18n="o3_h">Colorisation de photos</h3><p data-i18n="o3_p">Un réseau de neurones qui remet en couleur des photos noir et blanc, entraîné sur 10 000 images.</p></div></article>
+        <article class="o"><img src="assets/img/Portfolio/portfolio1.jpg" alt="" /><div><h3 data-i18n="o4_h">Prix des taxis à New York</h3><p data-i18n="o4_p">Prédiction du prix d'une course à partir de 55 millions de trajets, traités sur AWS.</p><a href="https://github.com/amoudiri/-NY-Taxi-data" target="_blank" rel="noopener noreferrer" data-i18n="code">Voir le code</a></div></article>
+        <article class="o"><img src="assets/img/Portfolio/portfolio2.jpg" alt="" /><div><h3 data-i18n="o5_h">Assistant Fantasy Premier League</h3><p data-i18n="o5_p">Une app qui compose la meilleure équipe. Top 2 % mondial sur 8,2 millions de joueurs en 2020.</p><a href="https://github.com/amoudiri/team-maker" target="_blank" rel="noopener noreferrer" data-i18n="code">Voir le code</a></div></article>
       </div>
     </div>
   </section>
+</main>
 
-  <!-- Venture -->
-  <section class="venture" id="venture">
-    <div class="venture-content">
-      <p class="venture-label">Side project</p>
-      <h2 class="venture-name">Akartai</h2>
-      <p class="venture-role">Co-fondateur</p>
-      <p class="venture-desc">On développe des outils GenAI pour les entreprises. Assistants conversationnels custom, extraction automatique de factures (OCR + LLM), workflows multi-agents. Early stage.</p>
-      <div class="venture-tags">
-        <span class="venture-tag">LangChain</span>
-        <span class="venture-tag">FastAPI</span>
-        <span class="venture-tag">PostgreSQL</span>
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <h2 data-i18n="c_h">Vous recrutez ? Parlons-en.</h2>
+        <p data-i18n="c_p">Je cherche un CDI de Data Scientist ou d'AI Engineer, en Europe ou au Maroc. Basé à Casablanca, prêt à déménager.</p>
       </div>
-      <div class="coming-soon">Plus de détails soon</div>
-    </div>
-  </section>
-
-  <!-- Blog -->
-  <section class="blog" id="blog">
-    <div class="blog-content">
-      <h2 class="blog-title">Blog</h2>
-      <p class="blog-subtitle">Articles techniques sur le ML, la data et le risque quantitatif.</p>
-      <div class="blog-platforms">
-        <a href="https://medium.com/@aminemoudiri" target="_blank" rel="noopener noreferrer" class="blog-platform">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>
-          Medium
-        </a>
-        <a href="https://towardsdatascience.com" target="_blank" rel="noopener noreferrer" class="blog-platform">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.085 9.15l-6.32-6.32a1.5 1.5 0 00-2.12 0l-1.95 1.95 2.47 2.47a1.78 1.78 0 012.26 2.26l2.38 2.38a1.78 1.78 0 11-1.06 1.06l-2.22-2.22v5.84a1.78 1.78 0 11-1.5 0V10.2a1.78 1.78 0 01-.97-2.33L10.58 5.4l-7.5 7.5a1.5 1.5 0 000 2.12l6.32 6.32a1.5 1.5 0 002.12 0l7.5-7.5a1.5 1.5 0 000-2.12z"/></svg>
-          Towards Data Science
-        </a>
-        <a href="https://linkedin.com/in/amine-moudiri" target="_blank" rel="noopener noreferrer" class="blog-platform">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          LinkedIn Articles
-        </a>
-      </div>
-      <div class="coming-soon">Articles en préparation</div>
-    </div>
-  </section>
-
-  <!-- Contact -->
-  <section class="contact" id="contact">
-    <div class="contact-content">
-      <h2 class="contact-title">Dispo pour un <em>CDI</em></h2>
-      <p class="contact-text">En France, mobilité immédiate.</p>
-      <span class="contact-availability">🇫🇷 Titre de séjour valide</span>
-      <br><br>
-      <a href="mailto:amine.moudiri3@gmail.com" class="contact-email">amine.moudiri3@gmail.com</a>
-      <div class="contact-links">
-        <a href="https://linkedin.com/in/amine-moudiri" target="_blank" rel="noopener noreferrer" class="contact-link">LinkedIn</a>
-        <a href="https://github.com/amoudiri" target="_blank" rel="noopener noreferrer" class="contact-link">GitHub</a>
-        <a href="tel:+33756967760" class="contact-link">+33 7 56 96 77 60</a>
-        <a href="assets/MoudiriAmine_CDI_CV.pdf" download class="contact-link">CV ↓</a>
+      <div class="contact-list">
+        <a class="main" href="mailto:amine.moudiri3@gmail.com"><span data-i18n="c_mail" style="color:inherit">M'écrire</span><span>amine.moudiri3@gmail.com</span></a>
+        <a href="https://linkedin.com/in/amine-moudiri" target="_blank" rel="noopener noreferrer">LinkedIn <span>amine-moudiri</span></a>
+        <a href="tel:+212633323894"><span data-i18n="c_tel" style="color:inherit">Téléphone</span><span>+212 6 33 32 38 94</span></a>
+        <a href="https://github.com/amoudiri" target="_blank" rel="noopener noreferrer">GitHub <span>amoudiri</span></a>
+        <a href="assets/CV_Amine_MOUDIRI_Data_Scientist_AI_Engineer_EN.pdf" download>CV <span>PDF</span></a>
       </div>
     </div>
-  </section>
+    <div class="foot"><span>© 2026 Amine Moudiri</span><span data-i18n="foot">Ingénieur Centrale Casablanca, AMLD Africa Ambassador</span></div>
+  </div>
+</footer>
 
-  <footer>
-    <p>© 2025 Amine Moudiri — <span class="footer-note">Centralien</span> · AMLD Africa Ambassador</p>
-  </footer>
+<dialog class="proj" id="proj" aria-labelledby="projTitle">
+  <button class="close" type="button" id="projClose" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="proj-in">
+    <div class="viewer"><div class="stage" id="stage"></div><div class="thumbs" id="thumbs"></div></div>
+    <div class="info" id="info"></div>
+  </div>
+</dialog>
 
-  <!-- Modal PDF -->
-  <dialog class="rec-dialog" id="recDialog" aria-label="Lettre de recommandation">
-    <div class="rec-header">
-      <div class="rec-title" id="recDialogTitle">Lettre de recommandation</div>
-      <div class="rec-actions">
-        <a class="rec-link" id="recOpenNewTab" href="#" target="_blank" rel="noopener noreferrer">Ouvrir</a>
-        <a class="rec-link" id="recDownload" href="#" download>Télécharger</a>
-        <button class="rec-close" id="recCloseBtn" type="button">Fermer</button>
-      </div>
-    </div>
-    <div class="rec-body">
-      <iframe class="rec-iframe" id="recIframe" title="PDF Recommandation" src=""></iframe>
-    </div>
-  </dialog>
+<dialog class="pdf" id="pdf" aria-labelledby="pdfTitle">
+  <div class="pdf-bar"><span id="pdfTitle"></span><div><a class="btn" id="pdfOpen" target="_blank" rel="noopener noreferrer" data-i18n="open">Ouvrir</a><button class="btn" type="button" id="pdfClose" data-i18n="close">Fermer</button></div></div>
+  <iframe id="pdfFrame" title="PDF"></iframe>
+</dialog>
 
-  <script>
-    // Cursor
-    const cursor = document.querySelector('.cursor');
-    let mouseX = 0, mouseY = 0, rafId = null;
+<script>
+/* ---------- English strings (French is the HTML itself) ---------- */
+const EN = {
+  nav_exp: 'Experience', nav_proj: 'Projects', nav_edu: 'Education', nav_skills: 'Skills', nav_contact: 'Contact me',
+  h1: 'I build AI tools that save people time.',
+  hero_text: 'Centrale Casablanca engineer with nearly 4 years of experience in <b>banking, payments and energy</b>. Currently at <b>Attijariwafa Bank</b>, and founder of two AI products.',
+  cv_btn: 'Download my CV', mail_btn: 'Email me',
+  avail: 'Open to a permanent role in Europe or Morocco. Based in Casablanca, ready to relocate.',
+  see_project: 'View project',
+  p1n: '~4 years', p1: 'of experience: banking, payments, energy',
+  p2: 'customers covered by my fraud model, 19% fewer chargebacks',
+  p3: 'search time for 200 users at EDF',
+  p4: 'AI products built on my own, from idea to launch',
+  do_h: 'What I do, in plain words', do_p: 'Three kinds of work with one goal: replace hours of manual work with a reliable tool.',
+  do1_h: 'I help a bank measure its risks', do1_p: 'At Attijariwafa Bank, I build the models that estimate whether a client will repay a loan, and AI assistants that automate the analysis.', do1_a: 'See my banking work',
+  do2_h: 'I launch my own software', do2_p: 'An assistant that writes and publishes articles to rank on Google, a platform that finds public tenders, a mobile app.', do2_a: 'See my products',
+  do3_h: 'I automate repetitive tasks', do3_p: 'Turning invoices into an Excel file, or writing a credit memo from annual reports. Every figure is checked.', do3_a: 'See my automations',
+  exp_h: 'Experience', exp_p: 'Nearly 4 years shipping models and AI tools to production in banking, payments and energy.',
+  j1_when: 'Jan 2025 – present',
+  j1_pts: '<li>AI Copilot on Databricks that industrialises credit-risk model deployment: data preparation, validation gates, release and performance monitoring.</li><li>PD and LGD models for Corporate and SME portfolios, with automated monotonic binning, explainability and drift monitoring.</li><li>SAS-to-Python migration into modular, testable and auditable components for Risk, Finance and Audit teams.</li><li>Investment Copilot: RAG and AI agents that evaluate business plans and propose financially optimised alternatives.</li>',
+  j2_when: 'May – Nov 2024', j2_where: 'Tours, France',
+  roles_l: 'Target roles', roles_r: 'Credit-risk modelling',
+  q_p: '“Amine learns very fast, is proactive and always comes up with ideas. He never brings a problem without a proposed solution.” <small>(translated from French)</small>',
+  q_role: 'Head of Tools and Data, EPR2 project, EDF',
+  j2_pts: '<li>Owned the vision and delivery of a fully on-premise multimodal RAG chatbot that guides EDF teams through 3DEXPERIENCE.</li><li>10,000+ documents, diagrams, scans and videos indexed; source-cited answers; no data sent to external APIs.</li><li>Rolled out to 200 staff: 60% less time spent finding procedures and documentation.</li><li>Presented progress to the EPR2 project leadership after only two months. The tool is still in use.</li>',
+  edf_letter: 'Read EDF\u2019s recommendation letter',
+  j3_when: 'Sep 2022 – Sep 2023',
+  j3_pts: '<li>Replaced a rule-based fraud engine with a real-time ML pipeline covering 4M+ customers.</li><li>0.89 precision and 0.76 recall: 19% fewer chargebacks in the first six months after deployment.</li>',
+  j4_kind: 'Research internship', j4_title: 'AI Research Engineer',
+  j4_pts: '<li>Crowd-evacuation simulation in Marrakech: building detection from satellite images (0.81 IoU) and agents that reproduce panic behaviour.</li>',
+  proj_h: 'Projects', proj_p: 'Click a project to see the video demo, screenshots and results.',
+  edu_h: 'Education', edu_p: 'A general engineering degree with a Data Science specialisation, after two years of preparatory classes.',
+  ecc_deg: 'Engineering degree (MSc level), Data Science specialisation',
+  ecc_p: 'Member of the Centrale-Supélec group. General engineering: applied mathematics, computer science, project management, then a Data Science specialisation.',
+  ecl_deg: 'Academic exchange semester', ecl_p: 'One semester in France, as part of the exchanges between Centrale schools.',
+  cpge_h: 'Preparatory classes (CPGE MP), Safi', cpge_deg: 'Mathematics and physics', cpge_p: 'Ranked in the top 4% nationally in the 2020 CNC entrance exam.',
+  lang_h: 'Languages', lang_p: 'Arabic (native), French (bilingual), English (C1)',
+  lead_h: 'Leadership', lead_p: 'AMLD Africa Ambassador from 2022 to 2024: promoting the African machine-learning ecosystem and running workshops.',
+  sk_h: 'Skills', sk_p: 'For technical teams: the tools I use every day.',
+  sk1: 'GenAI and agents', sk2: 'Machine learning and risk', sk3: 'Data and MLOps', sk4: 'Web and mobile products', sk5: 'Vision and documents', sk6: 'Technical leadership',
+  sk6_p: 'AI architecture, roadmap ownership, cross-functional delivery, stakeholder management, mentoring interns, security and audit alignment',
+  old_h: 'Early projects', old_p: 'The school and personal projects where I learned the craft: computer vision, deep learning and big data.',
+  o1_h: 'Navigation aid for the visually impaired', o1_p: 'A camera reads the street in real time and warns the person with a sound in under a second. 90% precision.',
+  o2_h: 'Logo detection', o2_p: 'Several YOLO models combined to find logos in photos. 87.5% precision on Flickr-32.',
+  o3_h: 'Photo colourisation', o3_p: 'A neural network that brings colour back to black-and-white photos, trained on 10,000 images.',
+  o4_h: 'New York taxi fares', o4_p: 'Fare prediction from 55 million trips, processed on AWS.',
+  o5_h: 'Fantasy Premier League assistant', o5_p: 'An app that picks the best team. Top 2% worldwide out of 8.2 million players in 2020.',
+  code: 'View code',
+  c_h: 'Hiring? Let\u2019s talk.', c_p: 'I\u2019m looking for a permanent Data Scientist or AI Engineer role in Europe or Morocco. Based in Casablanca, ready to relocate.',
+  c_mail: 'Email me', c_tel: 'Phone', foot: 'Centrale Casablanca engineer, AMLD Africa Ambassador',
+  open: 'Open', close: 'Close'
+};
+const UI = {
+  fr: { all: 'Tous', produit: 'Mes logiciels', banque: 'En banque', auto: 'Automatisations', video: 'Démo vidéo', more: 'Voir le projet', problem: 'Le problème', built: "Ce que j'ai construit", result: 'Le résultat', tech: 'Technologies', media: 'Média', shot: "Capture d'écran", letter: "Lettre de recommandation d'EDF", title: 'Amine Moudiri, Data Scientist & AI Engineer', close: 'Fermer' },
+  en: { all: 'All', produit: 'My products', banque: 'Banking', auto: 'Automations', video: 'Video demo', more: 'View project', problem: 'The problem', built: 'What I built', result: 'The result', tech: 'Technologies', media: 'Media', shot: 'Screenshot', letter: 'EDF recommendation letter', title: 'Amine Moudiri, Data Scientist & AI Engineer', close: 'Close' }
+};
 
-    document.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      if (!rafId) {
-        rafId = requestAnimationFrame(() => {
-          cursor.style.left = mouseX + 'px';
-          cursor.style.top = mouseY + 'px';
-          rafId = null;
-        });
-      }
-    });
+/* ---------- Projects ---------- */
+const A = 'assets/projects/';
+const PROJECTS = [
+  { id: 'akartai', cat: ['produit'], big: true, st: 'live',
+    media: [{v: 'akartai/demo.mp4', p: 'akartai/poster.jpg'}, {i: 'akartai/landing.jpg'}, {i: 'akartai/app.jpg'}, {i: 'akartai/maillage.jpg'}],
+    links: [['akartai.com', 'https://akartai.com']], tech: ['React', 'FastAPI', 'Supabase', 'LLM agents', 'Stripe', 'WordPress', 'n8n'],
+    fr: { title: 'AkartAI', short: 'AkartAI', status: 'En ligne', kind: 'SaaS en ligne, fondateur technique',
+      plain: "Un assistant qui aide un site web à être mieux trouvé sur Google : il analyse le site, propose des sujets, écrit les articles et les publie.",
+      reel: "Un assistant qui fait le travail SEO d'une agence : il analyse un site, écrit et publie les articles.",
+      problem: "Être bien placé sur Google demande des heures d'analyse et d'écriture chaque semaine. Une petite entreprise n'a ni le temps ni le budget d'une agence.",
+      built: ["Une équipe d'agents IA : audit du site, idées de sujets, rédaction, publication sur WordPress", "Le suivi de l'indexation avec Google Search Console et IndexNow", "Un studio de publicités vidéo : à partir des photos d'un produit, il crée des pubs avec script, voix off et sous-titres, aux formats vertical, carré et paysage", "Le compte client, le tableau de bord, les quotas et les paiements Stripe, déployés sur un serveur dédié"],
+      result: "En ligne sur akartai.com, avec un premier audit gratuit et sans compte.", link: 'Visiter akartai.com' },
+    en: { title: 'AkartAI', short: 'AkartAI', status: 'Live', kind: 'Live SaaS, solo technical founder',
+      plain: 'An assistant that helps a website rank better on Google: it audits the site, suggests topics, writes the articles and publishes them.',
+      reel: "An assistant that does an SEO agency's job: it audits a site, then writes and publishes the articles.",
+      problem: 'Ranking on Google takes hours of analysis and writing every week. A small business has neither the time nor the budget for an agency.',
+      built: ['A team of AI agents: site audit, topic ideas, writing, WordPress publishing', 'Indexing follow-up with Google Search Console and IndexNow', 'A Video Ads Studio: from product photos it creates scripted, narrated and subtitled ads in vertical, square and landscape formats', 'Customer accounts, dashboard, quotas and Stripe payments, deployed on a dedicated server'],
+      result: 'Live at akartai.com, with a free first audit and no sign-up.', link: 'Visit akartai.com' } },
+  { id: 'scailio', cat: ['produit'], st: 'beta',
+    media: [{v: 'scailio/demo.mp4', p: 'scailio/poster.jpg'}, {i: 'scailio/01-01-catalogue-vue-ensemble.jpg'}, {i: 'scailio/03-01-fiche-marche-vue-ensemble.jpg'}, {i: 'scailio/05-02-analyse-synthese-complete.jpg'}, {i: 'scailio/06-01-bordereaux-vue-ensemble.jpg'}],
+    tech: ['Next.js', 'FastAPI', 'PostgreSQL', 'Celery', 'RAG', 'Mistral', 'Gemini'],
+    fr: { title: 'ScAilio (Soumission IA)', short: 'ScAilio', status: 'Démos clients', kind: 'Marchés publics, fondateur technique',
+      plain: "Une plateforme qui trouve les appels d'offres publics au Maroc et prépare le dossier de réponse avec l'IA.",
+      reel: "Elle trouve les appels d'offres publics et résume des dossiers de 100 pages en une fiche claire.",
+      problem: "Les entreprises du BTP passent des heures sur les portails de marchés publics, puis à lire des dossiers très longs pour savoir si elles peuvent répondre.",
+      built: ["La veille automatique des appels d'offres et des bons de commande, avec filtres par métier, région et budget", "L'extraction par l'IA des conditions d'éligibilité, échéances, critères de notation, pièces à fournir et risques contractuels", "Des agents qui qualifient l'opportunité, recommandent d'y aller ou non et préparent le plan de réponse", "L'export des bordereaux de prix vers Excel et des alertes par e-mail"],
+      result: "Présentée en démo à des entreprises du BTP en octobre 2026." },
+    en: { title: 'ScAilio (Soumission IA)', short: 'ScAilio', status: 'Client demos', kind: 'Public tenders, solo technical founder',
+      plain: 'A platform that finds public tenders in Morocco and prepares the bid with AI.',
+      reel: 'It finds public tenders and turns 100-page tender files into one clear summary.',
+      problem: 'Construction companies spend hours on public procurement portals, then reading very long tender files to decide whether they can bid.',
+      built: ['Automatic monitoring of tenders and purchase orders, filtered by trade, region and budget', 'AI extraction of eligibility, deadlines, scoring criteria, deliverables and contractual risks', 'Agents that qualify the opportunity, give a go / no-go and draft the response plan', 'Excel export of bills of quantities and email alerts'],
+      result: 'Demoed to construction companies in October 2026.' } },
+  { id: 'extraction', cat: ['auto'], st: 'live',
+    media: [{v: 'extraction/demo.mp4', p: 'extraction/poster.jpg'}, {i: 'extraction/image-1.jpg'}, {i: 'extraction/image-2.jpg'}, {i: 'extraction/image-3.jpg'}],
+    pdf: A + 'extraction/exemple-rapport.pdf', tech: ['Claude', 'OCR', 'Python', 'n8n', 'Excel'],
+    fr: { title: 'Factures et relevés vers Excel', short: 'Factures vers Excel', status: 'Testé sur 90 documents', kind: 'Automatisation par IA',
+      plain: "Vous envoyez des factures ou des relevés bancaires (PDF, scans, photos) : l'IA en sort un fichier Excel propre, et chaque total est vérifié.",
+      reel: "Des factures et relevés bancaires, même photographiés, transformés en fichier Excel vérifié.",
+      problem: "Recopier des factures et des relevés dans Excel prend des heures, et une seule faute de frappe fausse toute la comptabilité.",
+      built: ["La lecture des documents par l'IA, en anglais, en français et en arabe", "Quatre contrôles automatiques : totaux des lignes, HT + TVA = TTC, soldes des relevés, cas douteux envoyés en relecture", "Une version automatisée avec n8n et un écran web pour déposer les fichiers"],
+      result: "Testé sur 90 documents aux réponses connues : 99,87 % des champs exacts, 14 erreurs piégées sur 14 détectées, environ 0,35 centime par page.", pdfLabel: 'Voir un exemple de rapport' },
+    en: { title: 'Invoices and bank statements to Excel', short: 'Invoices to Excel', status: 'Tested on 90 documents', kind: 'AI automation',
+      plain: 'Send invoices or bank statements (PDFs, scans, photos): the AI returns a clean Excel file, and every total is checked.',
+      reel: 'Invoices and bank statements, even photographed ones, turned into a checked Excel file.',
+      problem: 'Typing invoices and statements into Excel takes hours, and one typo breaks the books.',
+      built: ['AI reading of documents in English, French and Arabic', 'Four automatic checks: line totals, net + VAT = gross, statement balances, doubtful cases sent to review', 'An automated n8n version and a web screen to drop files'],
+      result: 'Tested on 90 documents with known answers: 99.87% of fields exact, 14 of 14 planted errors caught, about $0.0035 per page.', pdfLabel: 'See a sample report' } },
+  { id: 'creditmemo', cat: ['auto'], st: 'live',
+    media: [{i: 'creditmemo/image-1.jpg'}, {i: 'creditmemo/image-2.jpg'}, {i: 'creditmemo/image-3.jpg'}],
+    pdf: A + 'creditmemo/exemple-note-de-credit.pdf', tech: ['LLM', 'Python', 'Financial ratios', 'Word / PDF'],
+    fr: { title: 'Note de crédit automatique', short: 'Note de crédit', status: 'Testé sur 45 rapports', kind: 'Analyse financière par IA',
+      plain: "À partir des comptes annuels d'une entreprise, l'IA rédige une note de crédit : ratios, points de vigilance et avis, chaque chiffre relié à sa page source.",
+      problem: "Un analyste crédit passe des heures à recopier des états financiers et à calculer des ratios avant même de commencer son analyse.",
+      built: ["L'extraction des états financiers d'un rapport annuel, page par page", "Le calcul de plus de 40 ratios en Python : le modèle d'IA ne fait aucun calcul", "La rédaction de la note en français ou en anglais, avec une source pour chaque chiffre"],
+      result: "Testé sur 45 rapports annuels officiels : 97,1 % des chiffres exacts sur des entreprises jamais vues, environ 2 minutes et 0,36 $ par entreprise.", pdfLabel: 'Voir un exemple de note' },
+    en: { title: 'Automated credit memo', short: 'Credit memo', status: 'Tested on 45 reports', kind: 'AI financial analysis',
+      plain: "From a company's annual report, the AI writes a credit memo: ratios, red flags and a recommendation, with every figure linked to its source page.",
+      problem: 'A credit analyst spends hours copying financial statements and computing ratios before the actual analysis even starts.',
+      built: ['Page-by-page extraction of the financial statements from an annual report', '40+ ratios computed in Python: the AI model never does the maths', 'The memo written in English or French, with a source for every figure'],
+      result: 'Tested on 45 official annual reports: 97.1% of figures exact on unseen companies, about 2 minutes and $0.36 per company.', pdfLabel: 'See a sample memo' } },
+  { id: 'mobinumber', cat: ['produit'], st: 'beta',
+    media: [{v: 'mobinumber/demo.mp4', p: 'mobinumber/poster.jpg', tall: true}, {i: 'mobinumber/consistent-welcome.jpg', tall: true}, {i: 'mobinumber/consistent-offers.jpg', tall: true}, {i: 'mobinumber/integrated-store.jpg', tall: true}, {i: 'mobinumber/web.jpg'}],
+    tech: ['iOS', 'Android', 'Stripe', 'E2E tests'],
+    fr: { title: 'MobiNumber', short: 'MobiNumber', status: 'Bêta TestFlight', kind: 'App iPhone et Android',
+      plain: "Une app qui donne un deuxième numéro de téléphone sur le même smartphone, pour appeler et envoyer des SMS.",
+      reel: "Un deuxième numéro de téléphone sur le même smartphone, en quelques clics.",
+      problem: "Séparer vie pro et vie perso, ou avoir un numéro dans un autre pays, oblige souvent à avoir deux téléphones.",
+      built: ["L'app iPhone et Android : choix du pays et du numéro, appels et SMS", "La boutique intégrée, les paiements Stripe et la connexion Google", "La console d'administration web, couverte par 180 tests automatisés"],
+      result: "En bêta sur TestFlight, version 1.0.0." },
+    en: { title: 'MobiNumber', short: 'MobiNumber', status: 'TestFlight beta', kind: 'iPhone and Android app',
+      plain: 'An app that gives you a second phone number on the same smartphone, for calls and texts.',
+      reel: 'A second phone number on the same smartphone, in a few taps.',
+      problem: 'Keeping work and personal life apart, or having a number in another country, usually means carrying two phones.',
+      built: ['The iPhone and Android app: pick a country and a number, then call and text', 'In-app store, Stripe payments and Google sign-in', 'A web admin console covered by 180 automated tests'],
+      result: 'In beta on TestFlight, version 1.0.0.' } },
+  { id: 'copilote', cat: ['banque'], big: true, st: 'bank',
+    media: [{i: 'copilote/{lang}-1.jpg'}, {i: 'copilote/{lang}-2.jpg'}, {i: 'copilote/{lang}-3.jpg'}], tech: ['LLM agents', 'RAG', 'Expert system', 'Python'],
+    illu: { fr: '<div class="flow"><span>Business plan</span><em>›</em><span>Agents IA</span><em>›</em><span class="hot">DSCR, TRI, VAN</span><em>›</em><span>Note pour le comité</span></div>', en: '<div class="flow"><span>Business plan</span><em>›</em><span>AI agents</span><em>›</em><span class="hot">DSCR, IRR, NPV</span><em>›</em><span>Committee memo</span></div>' },
+    fr: { title: 'Copilote Investment', short: 'Copilote Investment', status: 'En banque', kind: 'Attijariwafa Bank',
+      plain: "Un assistant pour les analystes de la banque : il lit le dossier d'une entreprise qui demande un crédit d'investissement et prépare l'analyse.",
+      problem: "Analyser un dossier de crédit d'investissement prend des jours : business plan, historique, ratios, puis la note pour le comité.",
+      built: ["Un système expert qui calcule la capacité de remboursement et la rentabilité du projet (DSCR, TRI, VAN)", "Des agents IA qui lisent le business plan et s'appuient sur l'historique des crédits, le géomarketing et la concurrence", "Des alternatives financières mieux optimisées, avec des hypothèses traçables et leurs sources", "Je pilote le projet et j'encadre deux stagiaires"],
+      result: "En cours de déploiement. Les données de la banque étant confidentielles, les écrans montrent l'interface avec un dossier fictif." },
+    en: { title: 'Investment Copilot', short: 'Investment Copilot', status: 'In-house, bank', kind: 'Attijariwafa Bank',
+      plain: "An assistant for the bank's analysts: it reads the file of a company applying for an investment loan and prepares the analysis.",
+      problem: 'Analysing an investment loan takes days: business plan, history, ratios, then the memo for the credit committee.',
+      built: ['An expert system that computes debt capacity and project returns (DSCR, IRR, NPV)', "AI agents that read the business plan using the bank's loan history, geomarketing and competitive intelligence", 'Financially optimised alternatives with traceable assumptions and sources', 'I lead the project and mentor two interns'],
+      result: "Being rolled out. As the bank's data is confidential, the screens show the interface with a fictional credit file." } },
+  { id: 'risque', cat: ['banque'], st: 'bank', tech: ['IFRS 9', 'Databricks', 'MLflow', 'Scorecard', 'SAS', 'Python'],
+    illu: { fr: '<div class="score"><div><span>Ancienneté</span><span>+38</span></div><div><span>Secteur</span><span>+22</span></div><div><span>Incidents de paiement</span><span>−45</span></div><div><span>Score illustratif</span><span>612</span></div><span class="bar" aria-hidden="true"></span></div>', en: '<div class="score"><div><span>Years in business</span><span>+38</span></div><div><span>Sector</span><span>+22</span></div><div><span>Payment incidents</span><span>−45</span></div><div><span>Illustrative score</span><span>612</span></div><span class="bar" aria-hidden="true"></span></div>' },
+    fr: { title: 'Modèles de risque de crédit', short: 'Risque de crédit', status: 'En banque', kind: 'Attijariwafa Bank',
+      plain: "Des modèles qui estiment la probabilité qu'un client ne rembourse pas son crédit, et combien la banque perdrait dans ce cas.",
+      problem: "Une banque doit prévoir ses pertes sur crédits (norme IFRS 9) et décider à qui prêter, avec des modèles qu'elle peut justifier devant le régulateur.",
+      built: ["Un copilote IA sur Databricks qui automatise la vie des modèles : préparation des données, contrôles de validation, mise en production et suivi des performances", "Des modèles PD et LGD pour les entreprises et les PME, avec découpage automatique des variables, explicabilité et détection des dérives", "Un nouveau score pour les professionnels, et la refonte de la LGD des entreprises avec le cabinet Nexius", "La migration des chaînes de calcul de SAS vers Python"],
+      result: "Modèles utilisés par la banque. Chiffres et données internes confidentiels : le schéma est illustratif." },
+    en: { title: 'Credit-risk models', short: 'Credit risk', status: 'In-house, bank', kind: 'Attijariwafa Bank',
+      plain: 'Models that estimate the probability that a client will not repay a loan, and how much the bank would lose.',
+      problem: 'A bank must forecast its credit losses (IFRS 9) and decide who to lend to, with models it can justify to the regulator.',
+      built: ['An AI Copilot on Databricks that runs the model lifecycle: data preparation, validation gates, release and performance monitoring', 'PD and LGD models for Corporate and SME portfolios, with automated binning, explainability and drift monitoring', 'A new scorecard for small businesses, and the redesign of the corporate LGD model with the consulting firm Nexius', 'Migration of the scoring pipelines from SAS to Python'],
+      result: 'Models used by the bank. Internal figures and data are confidential: the diagram is illustrative.' } },
+  { id: 'ifrs9', cat: ['banque'], st: 'live', tech: ['Python', 'IFRS 9', 'Scorecard', 'ECL'],
+    illu: { fr: '<div class="woe"><b>Poids de chaque tranche (WOE)</b><div><span>Âge &lt; 25 ans</span><span style="width:30%"></span></div><div><span>25 à 40 ans</span><span style="width:62%"></span></div><div><span>40 à 60 ans</span><span style="width:88%"></span></div><div><span>Plus de 60 ans</span><span style="width:74%"></span></div></div>', en: '<div class="woe"><b>Weight of each bin (WOE)</b><div><span>Age &lt; 25</span><span style="width:30%"></span></div><div><span>25 to 40</span><span style="width:62%"></span></div><div><span>40 to 60</span><span style="width:88%"></span></div><div><span>Over 60</span><span style="width:74%"></span></div></div>' },
+    fr: { title: 'ifrs9-toolkit', short: 'ifrs9-toolkit', status: 'Open source', kind: 'Librairie Python gratuite',
+      plain: "Une boîte à outils gratuite pour construire des scores de crédit et calculer les pertes attendues selon la norme IFRS 9.",
+      problem: "Ces calculs sont souvent refaits à la main dans chaque banque, ou dans des logiciels payants comme SAS.",
+      built: ["Le découpage des variables et le poids de chaque tranche (WOE), puis la grille de score", "Le calcul des pertes attendues (ECL) IFRS 9", "Un pont pour comparer avec les résultats SAS"],
+      result: "Publiée en open source." },
+    en: { title: 'ifrs9-toolkit', short: 'ifrs9-toolkit', status: 'Open source', kind: 'Free Python library',
+      plain: 'A free toolkit to build credit scorecards and compute IFRS 9 expected credit losses.',
+      problem: 'These calculations are often rebuilt by hand in every bank, or done in paid software such as SAS.',
+      built: ['Variable binning and weight of evidence (WOE), then the scorecard', 'IFRS 9 expected credit loss (ECL) calculation', 'A bridge to compare with SAS outputs'],
+      result: 'Released as open source.' } },
+  { id: 'foundscape', cat: ['produit'], big: true, st: 'wip', tech: ['Data engineering', 'Playwright', 'Open data'],
+    illu: { fr: '<div class="map" aria-hidden="true"><i style="left:22%;top:38%"></i><i style="left:47%;top:30%"></i><i style="left:50%;top:44%"></i><i style="left:46%;top:56%"></i><i style="left:72%;top:42%"></i><i style="left:80%;top:62%"></i><i style="left:30%;top:66%"></i></div>' },
+    fr: { title: 'Foundscape', short: 'Foundscape', status: 'En construction', kind: 'Plateforme open data',
+      plain: "Une carte mondiale et gratuite des startups, en français et en anglais, pour voir qui construit quoi, et où.",
+      problem: "Les bases de données de startups sont payantes et souvent incomplètes en dehors des États-Unis et de l'Europe.",
+      built: ["Le modèle de données et la feuille de route", "Les premiers connecteurs vers des sources open data", "La collecte automatisée avec Playwright"],
+      result: "En construction." },
+    en: { title: 'Foundscape', short: 'Foundscape', status: 'In progress', kind: 'Open-data platform',
+      plain: 'A free world map of startups, in English and French, showing who is building what, and where.',
+      problem: 'Startup databases are paid and often incomplete outside the US and Europe.',
+      built: ['The data model and roadmap', 'First connectors to open-data sources', 'Automated collection with Playwright'],
+      result: 'In progress.' } }
+];
+const REEL = ['akartai', 'scailio', 'extraction', 'mobinumber'];
+const byId = Object.fromEntries(PROJECTS.map(p => [p.id, p]));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lang = 'fr', filter = 'tous', reelCurrent = REEL[0];
+const T = p => p[lang];
+const src = f => A + f.replace('{lang}', lang);
+const ill = p => p.illu ? (p.illu[lang] || p.illu.fr) : '';
 
-    document.querySelectorAll('a, button').forEach(el => {
-      el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
-      el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
-    });
+/* ---------- Static text ---------- */
+const FR = {};
+document.querySelectorAll('[data-i18n]').forEach(el => { FR[el.dataset.i18n] = el.innerHTML; });
+function applyStatic() {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.dataset.i18n;
+    el.innerHTML = lang === 'en' && EN[k] ? EN[k] : FR[k];
+  });
+  document.documentElement.lang = lang;
+  document.title = UI[lang].title;
+  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+  document.querySelectorAll('[data-pdf]').forEach(b => { if (b.closest('.job')) b.dataset.pdfTitle = UI[lang].letter; });
+  document.getElementById('projClose').setAttribute('aria-label', UI[lang].close);
+}
 
-    // ✅ Force cursor normal when hovering hero image
-    const heroImageWrapper = document.querySelector('.hero-image-wrapper');
-    if (heroImageWrapper) {
-      heroImageWrapper.addEventListener('mouseenter', () => cursor.classList.remove('hover'));
-    }
+/* ---------- Cards ---------- */
+const grid = document.getElementById('grid'), filtersEl = document.getElementById('filters');
+function thumbHTML(p) {
+  if (!p.media) return `<span class="illu">${ill(p)}</span>`;
+  const m = p.media[0];
+  const img = `<img src="${src(m.p || m.i)}" alt=""${m.tall ? ' class="tall"' : ''}>`;
+  return m.v ? img + `<span class="play"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>${UI[lang].video}</span>` : img;
+}
+function renderCards() {
+  grid.innerHTML = PROJECTS.filter(p => filter === 'tous' || p.cat.includes(filter)).map(p => {
+    const t = T(p), all = filter === 'tous';
+    return `<button type="button" class="card${p.big && all ? ' big' : ''}${p.wide && all ? ' wide' : ''}" data-open="${p.id}">
+      <span class="thumb">${thumbHTML(p)}</span>
+      <span class="body">
+        <span class="row"><span class="kind">${esc(t.kind)}</span><span class="chip ${p.st}"><i></i>${esc(t.status)}</span></span>
+        <span class="ttl">${esc(t.title)}</span>
+        <span class="plain">${esc(t.plain)}</span>
+        <span class="more">${UI[lang].more}</span>
+      </span>
+    </button>`;
+  }).join('');
+}
+function renderFilters() {
+  filtersEl.setAttribute('aria-label', lang === 'fr' ? 'Filtrer les projets' : 'Filter projects');
+  filtersEl.innerHTML = [['tous', UI[lang].all], ['produit', UI[lang].produit], ['banque', UI[lang].banque], ['auto', UI[lang].auto]].map(([k, l]) => {
+    const n = k === 'tous' ? PROJECTS.length : PROJECTS.filter(p => p.cat.includes(k)).length;
+    return `<button type="button" data-filter="${k}" aria-pressed="${k === filter}">${l}<span>${n}</span></button>`;
+  }).join('');
+}
+function setFilter(k) { filter = k; renderFilters(); renderCards(); }
+filtersEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setFilter(b.dataset.filter); });
+document.querySelectorAll('[data-jump]').forEach(a => a.addEventListener('click', () => setFilter(a.dataset.jump)));
 
-    // Scroll reveal
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry, i) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => entry.target.classList.add('visible'), i * 80);
-        }
-      });
-    }, { threshold: 0.15 });
-    document.querySelectorAll('.number-item, .experience-item').forEach(el => observer.observe(el));
+/* ---------- Project dialog ---------- */
+const reelVideo = document.getElementById('reelVideo');
+const dlg = document.getElementById('proj'), stage = document.getElementById('stage'), thumbs = document.getElementById('thumbs'), info = document.getElementById('info');
+function showMedia(p, i) {
+  const m = p.media[i];
+  stage.innerHTML = m.v
+    ? `<video src="${A + m.v}" poster="${A + m.p}" controls playsinline${reduceMotion ? '' : ' autoplay muted'}></video>`
+    : `<img src="${src(m.i)}" alt="${UI[lang].shot}: ${esc(T(p).title)}">`;
+  stage.style.aspectRatio = m.tall ? '9 / 14' : '16 / 10';
+  stage.style.width = m.tall ? 'min(100%, 340px)' : '';
+  stage.style.marginInline = m.tall ? 'auto' : '';
+  thumbs.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-current', j === i));
+}
+function openProject(id) {
+  const p = byId[id], t = T(p), u = UI[lang];
+  if (p.media) {
+    thumbs.innerHTML = p.media.length > 1 ? p.media.map((m, i) => `<button type="button" aria-label="${u.media} ${i + 1} / ${p.media.length}"><img src="${src(m.p || m.i)}" alt="">${m.v ? '<span class="vtag">VIDEO</span>' : ''}</button>`).join('') : '';
+    thumbs.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => showMedia(p, i)));
+    showMedia(p, 0);
+  } else {
+    thumbs.innerHTML = '';
+    stage.style.aspectRatio = '16 / 10'; stage.style.width = ''; stage.style.marginInline = '';
+    stage.innerHTML = `<div class="illu">${ill(p)}</div>`;
+  }
+  let links = '';
+  if (p.links) links += p.links.map(([, url]) => `<a class="btn primary" href="${url}" target="_blank" rel="noopener noreferrer">${esc(t.link)}</a>`).join('');
+  if (p.pdf) links += `<button type="button" class="btn" data-pdf="${p.pdf}" data-pdf-title="${esc(t.pdfLabel)}">${esc(t.pdfLabel)}</button>`;
+  info.innerHTML = `
+    <div class="row"><span class="kind">${esc(t.kind)}</span><span class="chip ${p.st}"><i></i>${esc(t.status)}</span></div>
+    <h2 id="projTitle">${esc(t.title)}</h2>
+    <p class="plain">${esc(t.plain)}</p>
+    <div><h3>${u.problem}</h3><p>${esc(t.problem)}</p></div>
+    <div><h3>${u.built}</h3><ul class="facts">${t.built.map(b => `<li>${esc(b)}</li>`).join('')}</ul></div>
+    <div><h3>${u.result}</h3><p>${esc(t.result)}</p></div>
+    ${links ? `<div class="links">${links}</div>` : ''}
+    <div><h3>${u.tech}</h3><ul class="tags">${p.tech.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  reelVideo.pause();
+  dlg.showModal();
+}
+grid.addEventListener('click', e => { const c = e.target.closest('[data-open]'); if (c) openProject(c.dataset.open); });
+document.getElementById('projClose').addEventListener('click', () => dlg.close());
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener('close', () => { stage.innerHTML = ''; if (!reduceMotion) reelVideo.play().catch(() => {}); });
 
-    // Smooth scroll
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
-      a.addEventListener('click', function(e) {
-        const id = this.getAttribute('href');
-        if (!id || id === '#') return;
-        const target = document.querySelector(id);
-        if (!target) return;
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth' });
-      });
-    });
+/* ---------- Showreel ---------- */
+const reelText = document.getElementById('reelText'), reelTabs = document.getElementById('reelTabs');
+function renderReelTabs() {
+  reelTabs.innerHTML = REEL.map(id => `<button type="button" role="tab" data-reel="${id}" aria-selected="${id === reelCurrent}"><b>${esc(T(byId[id]).short)}</b>${esc(T(byId[id]).status)}</button>`).join('');
+  const t = T(byId[reelCurrent]);
+  reelText.innerHTML = `<b>${esc(t.short)}.</b> ${esc(t.reel || t.plain)}`;
+}
+function setReel(id) {
+  reelCurrent = id;
+  const m = byId[id].media[0];
+  reelVideo.poster = A + m.p;
+  reelVideo.src = A + m.v;
+  reelVideo.classList.toggle('portrait', !!m.tall);
+  renderReelTabs();
+  if (reduceMotion) reelVideo.controls = true;
+  else reelVideo.play().catch(() => {});
+}
+reelTabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setReel(b.dataset.reel); });
+document.getElementById('reelOpen').addEventListener('click', () => openProject(reelCurrent));
 
-    // Projects slider
-    let sliderPosition = 0;
-    const track = document.getElementById('projectsTrack');
-    const viewport = track.closest('.projects-viewport');
-    const step = 420;
+/* ---------- PDF viewer ---------- */
+const pdf = document.getElementById('pdf'), pdfFrame = document.getElementById('pdfFrame');
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-pdf]');
+  if (!b) return;
+  document.getElementById('pdfTitle').textContent = b.dataset.pdfTitle || UI[lang].letter;
+  document.getElementById('pdfOpen').href = b.dataset.pdf;
+  pdfFrame.src = b.dataset.pdf + '#view=fitH';
+  pdf.showModal();
+});
+document.getElementById('pdfClose').addEventListener('click', () => pdf.close());
+pdf.addEventListener('click', e => { if (e.target === pdf) pdf.close(); });
+pdf.addEventListener('close', () => { pdfFrame.src = ''; });
 
-    function clamp(n, min, max) { return Math.max(min, Math.min(n, max)); }
-    function maxScroll() { return Math.max(0, track.scrollWidth - viewport.clientWidth); }
-    function render() {
-      sliderPosition = clamp(sliderPosition, 0, maxScroll());
-      track.style.transform = `translateX(-${sliderPosition}px)`;
-    }
-
-    function slideProjects(direction) { sliderPosition += direction * step; render(); }
-    window.slideProjects = slideProjects;
-    window.addEventListener('resize', render);
-
-    // Drag support
-    let isDragging = false, startX = 0, scrollStart = 0;
-    track.addEventListener('mousedown', (e) => { isDragging = true; startX = e.pageX; scrollStart = sliderPosition; track.style.cursor='grabbing'; });
-    window.addEventListener('mousemove', (e) => {
-      if (!isDragging) return;
-      const diff = startX - e.pageX;
-      sliderPosition = scrollStart + diff;
-      render();
-    });
-    window.addEventListener('mouseup', () => { isDragging = false; track.style.cursor='grab'; });
-
-    // Touch
-    let touchStartX = 0, touchScrollStart = 0;
-    track.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].pageX; touchScrollStart = sliderPosition; }, { passive: true });
-    track.addEventListener('touchmove', (e) => {
-      const diff = touchStartX - e.touches[0].pageX;
-      sliderPosition = touchScrollStart + diff;
-      render();
-    }, { passive: true });
-
-    render();
-
-    // EDF recommendation modal
-    const recDialog = document.getElementById('recDialog');
-    const recDialogTitle = document.getElementById('recDialogTitle');
-    const recIframe = document.getElementById('recIframe');
-    const recOpenNewTab = document.getElementById('recOpenNewTab');
-    const recDownload = document.getElementById('recDownload');
-    const recCloseBtn = document.getElementById('recCloseBtn');
-
-    function openRecommendation({ pdf, title }) {
-      const supportsDialog = typeof recDialog.showModal === 'function';
-      const pdfWithView = pdf.includes('#') ? pdf : `${pdf}#view=fitH`;
-
-      recDialogTitle.textContent = title || 'Lettre de recommandation';
-      recIframe.src = pdfWithView;
-      recOpenNewTab.href = pdf;
-      recDownload.href = pdf;
-
-      if (supportsDialog) recDialog.showModal();
-      else window.open(pdf, '_blank', 'noopener,noreferrer');
-    }
-
-    document.querySelectorAll('[data-rec-pdf]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const pdf = btn.getAttribute('data-rec-pdf');
-        const title = btn.getAttribute('data-rec-title') || 'Lettre de recommandation';
-        if (!pdf) return;
-        openRecommendation({ pdf, title });
-      });
-    });
-
-    recCloseBtn.addEventListener('click', () => recDialog.close());
-
-    recDialog.addEventListener('click', (e) => {
-      const rect = recDialog.getBoundingClientRect();
-      const inDialog =
-        e.clientX >= rect.left && e.clientX <= rect.right &&
-        e.clientY >= rect.top && e.clientY <= rect.bottom;
-      if (!inDialog) recDialog.close();
-    });
-
-    recDialog.addEventListener('close', () => {
-      recIframe.src = '';
-      recOpenNewTab.href = '#';
-      recDownload.href = '#';
-    });
-  </script>
+/* ---------- Language ---------- */
+function setLang(l, save) {
+  lang = l;
+  if (save) {
+    try { localStorage.setItem('lang', l); } catch (e) {}
+    const url = new URL(location.href); url.searchParams.set('lang', l); history.replaceState(null, '', url);
+  }
+  applyStatic(); renderFilters(); renderCards(); renderReelTabs();
+  if (dlg.open) dlg.close();
+}
+document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang, true)));
+const fromUrl = new URLSearchParams(location.search).get('lang');
+let stored = null; try { stored = localStorage.getItem('lang'); } catch (e) {}
+const initial = ['fr', 'en'].includes(fromUrl) ? fromUrl : ['fr', 'en'].includes(stored) ? stored : (navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en';
+setLang(initial, false);
+setReel(reelCurrent);
+</script>
 </body>
 </html>
